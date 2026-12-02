@@ -125,11 +125,11 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px so
 {
 const R=[
 {n:1,title:"De agenda",time:"07:30",env:1,letter:"S",code:"7391",
- intro:"Maandagochtend, 07:30. Je zit voor het eerst achter het bureau van {teamleider}. Haar agenda voor vandaag is een chaos: zes afspraken moeten nog een plek krijgen.",
+ intro:"Maandagochtend, 07:30. Je zit voor het eerst achter het bureau van {teamleider}. Zijn agenda voor vandaag is een chaos: zes afspraken moeten nog een plek krijgen.",
  task:"Open envelop 1. Leg de zes afspraakkaartjes op het agendabord. In de inbox staan de mails met de voorwaarden. Elk kaartje heeft een cijfer in de hoek: de cijfers van de eerste vier tijdsloten (08:30, 10:00, 11:30, 13:00) vormen de code.",
  hints:["Begin met de afspraken die maar op één plek kunnen: het directieoverleg en alles wat pas na de lunch kan.","{senior} is er pas vanaf 13:00, {junior} pas na 14:00. Dus teamoverleg om 13:00 en het inwerkgesprek om 14:30.","Leverancier om 10:00, bouwvergadering om 11:30, HR-gesprek met {inkoper} om 08:30. Code: 7391."],
  mails:[
- {f:"{directeur+}",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is {teamleider} vrijdag uitgevallen. Ik weet nog niet hoe lang ze weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nSucces,\n{directeur+}\nVestigingsdirecteur"},
+ {f:"{directeur+}",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is {teamleider} vrijdag uitgevallen. Ik weet nog niet hoe lang hij weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nSucces,\n{directeur+}\nVestigingsdirecteur"},
  {f:"{senior+}",s:"Maandag",b:"Hoi,\n\nIk zit vanochtend bij de fysio, ik ben er vanaf 13:00. Bij het teamoverleg wil ik er wel bij zijn, er moet het een en ander gezegd worden.\n\n{senior}"},
  {f:"{hr+} (HR)",s:"Gesprek met {inkoper}",b:"Hallo,\n\nHet re-integratiegesprek met {inkoper} staat nog voor vandaag. Ik wil daar graag bij zijn, maar ik kan alleen vanochtend: vanaf de lunch zit ik op de vestiging in {andereVestiging}.\n\nGroet, {hr}"},
  {f:"{junior+}",s:"Cursus vandaag",b:"Hoi,\n\nIk zit vandaag tot 14:00 bij de cursus Bouwbesluit. {teamleider} zou daarna mijn inwerkgesprek doen. Gaat dat nog door? Ik heb eigenlijk nog veel vragen…\n\n{junior}"},
@@ -229,7 +229,7 @@ const envIcon=`<svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" wid
 function viewStart(){
   app.style.display="block";
   app.innerHTML=fill(`<section class="card start"><h1>Een dag als teamleider</h1>
-  <p>{teamleider+}, teamleider van de afdeling Werkvoorbereiding van {bedrijf}, is vrijdag uitgevallen. Vanaf vandaag neem jij haar plaats in. Om 17:00 moet de werkdag afgesloten zijn. Lukt dat niet, dan zit je hier vannacht nog.</p>
+  <p>{teamleider+}, teamleider van de afdeling Werkvoorbereiding van {bedrijf}, is vrijdag uitgevallen. Vanaf vandaag neem jij zijn plaats in. Om 17:00 moet de werkdag afgesloten zijn. Lukt dat niet, dan zit je hier vannacht nog.</p>
   <p class="muted">Spelregels: enveloppen gaan pas open als het portaal dat zegt. Kies per ronde een <b>teamleider van dienst</b> die na overleg de knoop doorhakt. Onderbrekingen moeten binnen 60 seconden beantwoord worden.</p>
   <label for="tn"><b>Naam van jullie team</b></label><div class="row" style="margin-top:6px"><input id="tn" maxlength="30" placeholder="Bijv. Team Fundering" value="${escT(S.team)}"><button id="go">Start de werkdag</button></div></section>`);
   $("go").onclick=()=>{const v=$("tn").value.trim();if(!v){$("tn").focus();return}S.team=v;S.start=Date.now();S.round=1;S.rStart=Date.now();S.phase="task";save();render()};
@@ -259,7 +259,7 @@ function viewFinal(){
   <p>Welk woord sluit de werkdag af? {teamleider} liet in envelop 1 een post-it achter die je kan helpen.</p>
   <form class="code" id="ff"><input id="fi" maxlength="4" autocomplete="off" aria-label="Eindwoord van 4 letters"><button>Sluit de werkdag af</button></form><div class="msg" id="fm" aria-live="polite"></div>
   <div style="margin-top:20px"><button class="ghost" id="fh" ${(S.hints[5]||0)>=3?"disabled":""}>Hint</button>
-  ${["Zet de vier letters in een andere volgorde.","Lees de post-it van {teamleider} nog eens: wat vergat zij zelf te nemen?","RUST."].slice(0,S.hints[5]||0).map((t,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${t}</div>`).join("")}</div></section>`;
+  ${["Zet de vier letters in een andere volgorde.","Lees de post-it van {teamleider} nog eens: wat vergat hij zelf te nemen?","RUST."].slice(0,S.hints[5]||0).map((t,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${t}</div>`).join("")}</div></section>`;
 }
 function meterTxt(k,v){
   const t={T:["Het team voelt zich gezien en gesteund.","Het team twijfelt of je echt voor ze staat.","Het vertrouwen van het team staat onder druk."],
