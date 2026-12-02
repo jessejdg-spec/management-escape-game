@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managersportaal Kraanvogel Bouw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: zakelijk intranet van een bouwbedrijf, met de druk van een echte werkdag
+   IDEA: het interne portaal van de teamleider: inbox, opdracht, klok, alles op één scherm
+   PICTURE: het werkende portaal zelf; de voortgangsbalk als bouwfasen met letters
+   COLOUR and TYPE: veiligheidsgeel als vlak, betonwit, inktzwart, signaalrood voor onderbrekingen; Archivo + Inter
+   LAYOUT: gele kopbalk, links fasen, midden opdracht/inbox, modals voor onderbreking en begeleider */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f3f0,#141618);--card:light-dark(#ffffff,#1e2124);--ink:light-dark(#16181a,#eef0f1);
+--mute:light-dark(#5b6066,#a5abb1);--line:light-dark(#d9d9d4,#33383d);--yel:#ffcc1f;--yelink:#16181a;
+--red:light-dark(#d23a22,#ff6a50);--ok:light-dark(#1f7a4d,#5fd49a);--soft:light-dark(#fff6d6,#2c2a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);font-weight:800}h2{font-size:26px;font-weight:700}h3{font-size:18px;font-weight:700}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:10px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+button.ghost{background:transparent;color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.top{background:var(--yel);color:var(--yelink);padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.brand{font:800 20px Archivo,sans-serif;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.top .sp{flex:1}.chip{font-weight:600;white-space:nowrap}.chip b{font-family:Archivo,sans-serif;font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.rail{display:flex;flex-direction:column;gap:8px}
+@media(max-width:820px){.rail{flex-direction:row;overflow-x:auto}.rail .ph{flex:1 0 120px}}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.ph small{display:block;color:var(--mute);font-size:13px}.ph .l{font:800 24px Archivo,sans-serif;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;border:2px dashed var(--line);color:var(--mute)}
+.ph.now{border:2px solid var(--ink)}.ph.done .l{background:var(--yel);color:var(--yelink);border:0}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.tabs button{background:transparent;color:var(--ink);border-color:var(--line)}
+.tabs button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.badge{background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px)}
+.env{display:flex;gap:14px;align-items:center;background:var(--soft);border-left:6px solid var(--yel);padding:14px 16px;border-radius:8px;margin:16px 0}
+.env svg{flex:none;width:40px}
+.code{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.code input{width:170px;font:700 28px Archivo,sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase}
+.msg{min-height:24px;margin-top:8px;font-weight:600}.msg.no{color:var(--red)}.msg.yes{color:var(--ok)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:400;padding:14px 16px;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.opt:hover{border-color:var(--ink)}.opt b{font:800 20px Archivo,sans-serif;background:var(--yel);color:var(--yelink);border-radius:6px;display:grid;place-items:center;height:36px}
+.mail{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font-weight:400;border-radius:0}
+.mrow.new{font-weight:700}.mrow.new::before{content:"";position:absolute}
+.mrow .t{color:var(--mute);font-size:13px;white-space:nowrap}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) auto}.mrow .f{grid-column:1/-1}}
+.mbody{padding:18px;border-bottom:1px solid var(--line);background:var(--soft);white-space:pre-line}
+.log li{margin-bottom:8px}.hint{background:var(--soft);border-radius:8px;padding:10px 14px;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;place-items:center;padding:16px;z-index:9}
+.modal.on{display:grid}.mbox{background:var(--card);color:var(--ink);border-radius:14px;max-width:620px;width:100%;padding:28px;max-height:92vh;overflow:auto}
+.ring{border-top:10px solid var(--red)}.cnt{font:800 44px Archivo;color:var(--red)}
+.meter{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:10px 0}
+.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.lo{background:var(--red)}.bar i.hi{background:var(--ok)}
+.fac{position:fixed;right:14px;bottom:14px;background:var(--card);color:var(--mute);border:1px solid var(--line);font-size:13px;min-height:40px;padding:6px 12px;font-weight:500}
+.start{max-width:640px}.muted{color:var(--mute)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#16181a"/><path d="M9 33V9h3M12 9h20l-4 5H12M28 14v7m-3 0h6v4h-6z" stroke="#ffcc1f" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>Kraanvogel Bouw · Managersportaal</div>
+  <span class="sp"></span>
+  <span class="chip" id="teamChip"></span>
+  <span class="chip">Verhaaltijd <b id="storyTime">07:30</b></span>
+  <span class="chip">Gespeeld <b id="elapsed">00:00</b></span>
+</header>
+<main class="wrap" id="app"></main>
+<button class="fac" id="facBtn">Begeleider</button>
+
+<div class="modal" id="intModal" role="dialog" aria-modal="true" aria-labelledby="intTitle"><div class="mbox ring" id="intBox"></div></div>
+<div class="modal" id="facModal" role="dialog" aria-modal="true" aria-labelledby="facTitle"><div class="mbox" id="facBox"></div></div>
+
+<script>
+{
+const R=[
+{n:1,title:"De agenda",time:"07:30",env:1,letter:"S",code:"7391",
+ intro:"Maandagochtend, 07:30. Je zit voor het eerst achter het bureau van Petra. Haar agenda voor vandaag is een chaos: zes afspraken moeten nog een plek krijgen.",
+ task:"Open envelop 1. Leg de zes afspraakkaartjes op het agendabord. In de inbox staan de mails met de voorwaarden. Elk kaartje heeft een cijfer in de hoek: de cijfers van de eerste vier tijdsloten (08:30, 10:00, 11:30, 13:00) vormen de code.",
+ hints:["Begin met de afspraken die maar op één plek kunnen: het directieoverleg en alles wat pas na de lunch kan.","Henk is er pas vanaf 13:00, Fatima pas na 14:00. Dus teamoverleg om 13:00 en het inwerkgesprek om 14:30.","Leverancier om 10:00, bouwvergadering om 11:30, HR-gesprek met Linda om 08:30. Code: 7391."],
+ mails:[
+ {f:"Marco Hendriks",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is Petra vrijdag uitgevallen. Ik weet nog niet hoe lang ze weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nSucces,\nMarco Hendriks\nVestigingsdirecteur"},
+ {f:"Henk Bosman",s:"Maandag",b:"Hoi,\n\nIk zit vanochtend bij de fysio, ik ben er vanaf 13:00. Bij het teamoverleg wil ik er wel bij zijn, er moet het een en ander gezegd worden.\n\nHenk"},
+ {f:"Nadia Bakker (HR)",s:"Gesprek met Linda",b:"Hallo,\n\nHet re-integratiegesprek met Linda staat nog voor vandaag. Ik wil daar graag bij zijn, maar ik kan alleen vanochtend: vanaf de lunch zit ik op de vestiging in Tiel.\n\nGroet, Nadia"},
+ {f:"Fatima El Amrani",s:"Cursus vandaag",b:"Hoi,\n\nIk zit vandaag tot 14:00 bij de cursus Bouwbesluit. Petra zou daarna mijn inwerkgesprek doen. Gaat dat nog door? Ik heb eigenlijk nog veel vragen…\n\nFatima"},
+ {f:"Kees van Leeuwen",s:"Bouwvergadering De Watertoren",b:"Bouwvergadering vandaag, maar dan wel in de ochtend. 's Middags sta ik op de bouw in Leerdam.\n\nEn neem een oplossing mee voor die kozijnen van blok B. Zo kan ik niet verder.\n\nKees"},
+ {f:"Joost Kramer",s:"Re: kozijnen",b:"Hoi,\n\nDe leverancier (Kozijnfabriek Lingezicht) is pas vanaf 10:00 bereikbaar. Lijkt me goed als je ze belt vóór de bouwvergadering, dan kun je Kees meteen vertellen wat de oplossing is.\n\nJoost"},
+ {f:"Sanne Visser",s:"Kan ik helpen?",b:"Hoi!\n\nIk zag dat Petra er niet is. Als je wilt, neem ik het weekrapport voor Marco over. Ik heb het vaker gedaan. Ik zit deze week wel vol, maar dat lukt wel.\n\nSanne"},
+ {f:"Ruben de Graaf",s:"BIM en Henk",b:"Even een heads-up: het gaat zo niet langer met Henk en het BIM-model. Ik wil het er vandaag in het teamoverleg over hebben.\n\nRuben"}],
+ dil:{q:"Het weekrapport voor Marco kost twee uur en moet om 17:00 klaar zijn. Het past niet meer in de agenda. Wat doe je?",
+  o:[{l:"Delegeer het aan Sanne, die het zelf aanbood.",e:{T:5,E:5},c:"Sanne straalt: eindelijk vertrouwen. Om 21:47 komt haar mail binnen met het rapport. Het ziet er goed uit. Het tijdstip ook?"},
+     {l:"Maak het vanavond zelf thuis af.",e:{R:5,D:5,E:-15},c:"Om 23:10 verstuur je het rapport. Marco reageert de volgende ochtend met een duim. Je slaapt slecht."},
+     {l:"Bel Marco, leg uit waarom en vraag uitstel tot woensdag.",e:{D:-5,E:5},c:"Marco zucht. \"Prima, maar dan wil ik woensdag ook een plan voor de afdeling.\" Je hebt ruimte gekocht, en een nieuwe verwachting."}]},
+ intr:{after:360,f:"Fatima staat in de deuropening",q:"\"Sorry, heb je heel even? Ik weet niet welke versie van de tekening ik moet gebruiken voor het inkooppakket.\"",
+  o:[{l:"Help haar nu, 5 minuten.",e:{T:5,E:-5},c:"Fatima is opgelucht. Jij bent je draad kwijt."},
+     {l:"\"Vraag het even aan Henk.\"",e:{R:-5},c:"Fatima durft Henk niets te vragen en gokt. Het is de verkeerde versie."},
+     {l:"\"Kom om 14:30 maar terug.\"",e:{T:-5},c:"Fatima knikt en loopt weg. Ze komt niet meer terug."}],
+  to:{e:{T:-5},c:"Je reageerde niet. Fatima wacht even en druipt af."}}},
+{n:2,title:"De bouwvergadering",time:"11:30",env:2,letter:"R",code:"3468",
+ intro:"11:30, keet op de bouwplaats van De Watertoren. De kozijnen van blok B passen niet. Uitvoerder Kees is woedend en wil precies weten wat er fout ging.",
+ task:"Open envelop 2. Vergelijk de kozijnstaat uit het bestek met de orderbevestiging van de leverancier. Vier kozijntypen zijn fout besteld. De typenummers van die vier (K01 t/m K08), van laag naar hoog, vormen de code. Voorbeeld: fout zijn K02, K05, K06 en K07 → code 2567.",
+ hints:["Vergelijk per typenummer, niet per regel: de leverancier zet de regels in een andere volgorde.","Let op vier dingen: maat (breedte × hoogte), draairichting, kleur (RAL) en aantal.","Fout zijn K03 (maat omgedraaid), K04 (draairichting), K06 (aantal) en K08 (kleur). Code: 3468."],
+ mails:[
+ {f:"Kees van Leeuwen",s:"KOZIJNEN BLOK B",b:"De helft past niet of klopt niet. Mijn timmerlui staan stil en dat kost geld.\n\nIk wil die Joost niet meer op mijn project. Zoek uit welke typen fout zijn, ik wil het precies weten.\n\nKees"},
+ {f:"Ilse Jansen",s:"Herstel kozijnen",b:"Hoi,\n\nDe leverancier kan de foute kozijnen binnen 5 werkdagen opnieuw leveren met een spoedtoeslag van € 4.800 (ten laste van jouw afdeling). Regulier duurt het 3 weken. De corporatie verwacht de oplevering op tijd.\n\nIlse Jansen\nProjectleider De Watertoren"},
+ {f:"Joost Kramer",s:"Sorry",b:"Ik heb de bestelling vorige maand ingevoerd. Ik snap niet hoe dit kan gebeuren. Ik slaap slecht sinds de kleine er is, misschien heb ik iets over het hoofd gezien.\n\nHet spijt me echt.\nJoost"}],
+ dil:{q:"In de vergadering eist Kees dat Joost van het project af gaat. Iedereen kijkt naar jou. Wat doe je?",
+  o:[{l:"Neem de fout op je als afdeling, zeg dat jij voor herstel zorgt en praat daarna onder vier ogen met Joost.",e:{T:10,E:-5},c:"Kees bromt, maar accepteert het. Na de vergadering vertelt Joost dat hij al weken slecht slaapt. Hij is je dankbaar. Jij ligt nu onder het vergrootglas."},
+     {l:"Haal Joost van het project; Sanne neemt het over.",e:{R:5,D:5,T:-10},c:"Kees is tevreden. Sanne krijgt er een project bij. Joost meldt zich dinsdag ziek."},
+     {l:"Laat Joost de fout zelf uitleggen aan Kees.",e:{T:-10,D:-5},c:"Joost staat te stamelen en Kees gaat los. Na afloop belt Kees met Marco om zijn beklag te doen."}]},
+ intr:{after:360,f:"Je telefoon gaat: Marco Hendriks",q:"\"Ik hoor van Ilse dat er gedoe is met kozijnen. Moet ik me zorgen maken?\"",
+  o:[{l:"Eerlijk: \"Er is een fout gemaakt. Ik heb een herstelplan en koppel vanmiddag terug.\"",e:{D:5},c:"\"Helder. Fijn dat je het meteen zegt.\""},
+     {l:"\"Nee hoor, alles onder controle.\"",e:{D:-10},c:"\"Mooi.\" Om 15:00 hoort Marco via Ilse het hele verhaal."},
+     {l:"Niet opnemen: je zit midden in de vergadering.",e:{R:5,D:-5},c:"De vergadering loopt door. Marco belt nog twee keer en stuurt dan een sms: \"Bel me.\""}],
+  to:{e:{D:-5},c:"Je liet de telefoon overgaan. Marco stuurt een sms: \"Bel me.\""}}},
+{n:3,title:"Het teamoverleg",time:"13:00",env:3,letter:"T",code:"1342",
+ intro:"13:00, teamoverleg. Iedereen is er, behalve Linda. HR wil voor de ontwikkelgesprekken weten hoe jij elke medewerker gaat aansturen.",
+ task:"Open envelop 3. Lees de mail van Nadia in de inbox, de zes personeelskaarten en de modelkaart. Bepaal voor Fatima, Joost, Sanne en Henk welke stijl (1 t/m 4) past bij de taak die nu bij hen ligt. De vier stijlnummers in die volgorde vormen de code.",
+ hints:["Kijk per persoon naar twee dingen: kan hij of zij deze taak al (competentie), en wil hij of zij het nu (betrokkenheid)?","Fatima kan het nog niet, maar wil graag. Sanne kan het en wil het.","Fatima 1 (Instrueren), Joost 3 (Steunen), Sanne 4 (Delegeren), Henk 2 (Coachen). Code: 1342."],
+ mails:[
+ {f:"Nadia Bakker (HR)",s:"Voorbereiding ontwikkelgesprekken",b:"Hallo,\n\nVoor de ontwikkelgesprekken wil ik weten welke stijl van leidinggeven je kiest voor de taak die nu bij deze vier medewerkers ligt:\n\n1. Fatima – zelfstandig een inkooppakket opstellen\n2. Joost – de planning van blok C maken\n3. Sanne – de coördinatie van de weekplanning overnemen\n4. Henk – zijn tekenwerk voortaan in het BIM-model doen\n\nGebruik de modelkaart en geef de stijlnummers in deze volgorde.\n\nGroet, Nadia"},
+ {f:"Ruben de Graaf",s:"Het is genoeg",b:"Ik zeg het maar eerlijk: ik heb een aanbod van een andere werkgever. Als Henk vanaf februari niet in het BIM-model werkt, dan ga ik. Ik ben het zat om alles twee keer te doen.\n\nRuben"},
+ {f:"Henk Bosman",s:"Re: BIM",b:"Ik heb nog twee jaar tot mijn pensioen. Ik ga niet meer alles omgooien voor dat computergedoe. Ik weet hoe je een gebouw neerzet, dat is toch wat telt?\n\nHenk"}],
+ dil:{q:"In het teamoverleg loopt het hoog op tussen Henk en Ruben. Ruben: \"Of Henk werkt vanaf februari in BIM, of ik vertrek.\" Henk: \"Ik ga niet alles omgooien.\" Wat doe je?",
+  o:[{l:"Bemiddel: koppel Henk en Ruben als duo (bouwkennis tegen BIM-kennis), met afspraken en een evaluatie over zes weken.",e:{T:10,E:-10},c:"Allebei stemmen ze aarzelend in. Het kost je de komende weken veel gesprekken. Ruben zegt het aanbod voorlopig af."},
+     {l:"Hak de knoop door: BIM is per 1 februari verplicht voor iedereen, Henk krijgt opnieuw training.",e:{R:10,D:5,T:-5},c:"Duidelijkheid. Ruben blijft. Henk zegt de rest van de middag niets meer en loopt om 16:00 zonder groeten weg."},
+     {l:"Stel Henk tot zijn pensioen vrij van BIM; de anderen nemen dat werk over.",e:{T:-10,R:-5,E:5},c:"Henk is opgelucht. Ruben pakt zijn spullen en zegt: \"Dan weet ik genoeg.\" Sanne en Joost krijgen er werk bij."}]},
+ intr:{after:360,f:"Je telefoon gaat: Linda Mulder",q:"\"Ik voel me toch weer niet goed. Ik meld me ziek.\" Vanochtend maakten jullie nog afspraken over haar terugkeer.",
+  o:[{l:"Wens haar beterschap en volg het verzuimprotocol (bedrijfsarts inschakelen).",e:{},c:"Correct afgehandeld. Wat er echt speelt, weet je niet."},
+     {l:"Vraag rustig of er meer speelt dan alleen haar gezondheid.",e:{T:5,E:-5},c:"Het blijft even stil. Dan vertelt Linda dat ze thuis voor haar zieke moeder zorgt. Jullie spreken morgen verder."},
+     {l:"\"Alweer? We hadden vanochtend toch afspraken gemaakt?\"",e:{T:-10},c:"Linda hangt op. Een uur later belt HR: Linda voelt zich niet serieus genomen."}],
+  to:{e:{T:-5},c:"Je liet de telefoon overgaan. Linda spreekt de voicemail in."}}},
+{n:4,title:"Het directieoverleg",time:"16:00",env:4,letter:"U",code:"6284",
+ intro:"16:00, directieoverleg. Marco komt meteen ter zake: de vestiging moet bezuinigen, en jouw afdeling levert € 34.000 in.",
+ task:"Open envelop 4. Kies uit de negen maatregelen precies vier die samen exact € 34.000 opleveren. Maatregelen die in strijd zijn met het toetsingskader mogen niet. Zet de nummers van de vier maatregelen op volgorde van grootste naar kleinste besparing: dat is de code.",
+ hints:["Lees eerst het toetsingskader: sommige maatregelen mogen helemaal niet.","Maatregelen 1 (VCA), 7 (bedrijfsarts) en 9 (overwerk) vallen af. Begin bij de grootste toegestane besparing.","€ 18.000 + € 7.500 + € 6.000 + € 2.500 = € 34.000: maatregelen 6, 2, 8 en 4. Code: 6284."],
+ mails:[
+ {f:"Marco Hendriks",s:"Besparing 2027",b:"Zoals besproken: jouw afdeling levert in 2027 € 34.000 in. Ik wil vóór 17:00 een voorstel van precies vier maatregelen die samen exact op dat bedrag uitkomen.\n\nCheck het toetsingskader van HR, ik wil geen gedoe.\n\nMarco"},
+ {f:"Sanne Visser",s:"Promotie?",b:"Hoi,\n\nHeb je al iets gehoord over mijn promotieaanvraag? Petra zou het met Marco bespreken. Ik heb er echt hard voor gewerkt dit jaar.\n\nSanne"}],
+ dil:{q:"Marco: \"Goed voorstel. Vertel het team nog niets tot de officiële bekendmaking in januari. En zeg tegen Sanne dat haar promotie er voorlopig niet in zit, zonder reden te noemen.\" Wat doe je?",
+  o:[{l:"Wees loyaal: zwijg tot januari en zeg Sanne alleen \"nu niet\".",e:{D:10,T:-10,E:-5},c:"Marco knikt tevreden. Twee weken later hoort het team via de wandelgangen over de bezuiniging. Sanne vraagt waarom jij niets zei."},
+     {l:"Wees open: vertel het team morgen toch wat er speelt.",e:{T:5,D:-15},c:"Het team waardeert je eerlijkheid. Marco hoort het binnen een dag en vraagt of hij nog op je kan rekenen."},
+     {l:"Ga het gesprek aan met Marco: wat mag ik wél delen en wanneer? En vraag ruimte om Sanne een eerlijk perspectief te geven.",e:{T:5,E:-5},c:"Marco is even geïrriteerd. Dan: \"Ik denk erover na. Kom donderdag terug.\" Nog niets opgelost, maar je staat ergens voor."}]},
+ intr:{after:360,f:"Marco, net na het overleg",q:"\"Blijf je nog even? Dan lopen we de cijfers samen door.\" Je hebt om 18:00 een afspraak met vrienden.",
+  o:[{l:"Blijven en je afspraak afzeggen.",e:{D:5,E:-10},c:"Om 19:15 sta je buiten. Je vrienden zijn al begonnen zonder jou."},
+     {l:"\"Kan het morgen om 08:00?\"",e:{E:5},c:"\"Goed, 08:00 dan.\" Je bent op tijd bij je vrienden."},
+     {l:"Stel voor om te bellen vanuit de auto.",e:{E:-5},c:"Je belt een halfuur in de file. Half luisterend, half rijdend."}],
+  to:{e:{D:-5},c:"Je reageerde niet. Marco loopt zijn kantoor in en sluit de deur."}}}
+];
+const FINAL={mails:[{f:"Marco Hendriks",s:"Dag afsluiten",b:"Het is 17:00. Sluit je de werkdag af? Ik zie morgen graag het overdrachtsdossier.\n\nMarco"}]};
+const KEY="kraanvogel-escape-v1";
+const fresh=()=>({team:"",start:0,round:0,phase:"task",letters:[],choices:[],m:{T:50,R:50,D:50,E:50},hints:{},intDone:{},rStart:0,read:[],tab:"opdracht",attempts:0,last:null,end:0});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")S=Object.assign(fresh(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const app=$("app");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mm=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const cur=()=>R[S.round-1];
+const allMails=()=>{let l=[];for(let i=0;i<Math.min(S.round,4);i++)R[i].mails.forEach((m,j)=>l.push({...m,id:i+"-"+j,t:R[i].time}));if(S.round>=5)FINAL.mails.forEach((m,j)=>l.push({...m,id:"5-"+j,t:"16:55"}));return l.reverse()};
+const unread=()=>allMails().filter(m=>!S.read.includes(m.id)).length;
+const apply=e=>{for(const k in e)S.m[k]=Math.max(0,Math.min(100,S.m[k]+e[k]))};
+
+function rail(){
+  const ph=R.map(r=>{const done=S.letters.length>=r.n,now=S.round===r.n;return `<div class="ph ${done?"done":""} ${now?"now":""}"><div><small>${r.time}</small><b>${r.n}. ${r.title}</b></div><span class="l">${done?r.letter:"?"}</span></div>`}).join("");
+  const f=S.round>=5;return `<nav class="rail" aria-label="Voortgang">${ph}<div class="ph ${S.end?"done":""} ${f&&!S.end?"now":""}"><div><small>17:00</small><b>Werkdag afsluiten</b></div><span class="l">${S.end?"✓":"…"}</span></div></nav>`;
+}
+function tabs(){
+  const u=unread();
+  return `<div class="tabs" role="tablist"><button class="${S.tab==="opdracht"?"on":""}" data-tab="opdracht">Opdracht</button><button class="${S.tab==="inbox"?"on":""}" data-tab="inbox">Inbox${u?`<span class="badge">${u}</span>`:""}</button><button class="${S.tab==="log"?"on":""}" data-tab="log">Logboek</button></div>`;
+}
+const envIcon=`<svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" width="38" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 3l19 14L39 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+
+function viewStart(){
+  app.style.display="block";
+  app.innerHTML=`<section class="card start"><h1>Een dag als teamleider</h1>
+  <p>Petra de Wit, teamleider van de afdeling Werkvoorbereiding van Kraanvogel Bouw, is vrijdag uitgevallen. Vanaf vandaag neem jij haar plaats in. Om 17:00 moet de werkdag afgesloten zijn. Lukt dat niet, dan zit je hier vannacht nog.</p>
+  <p class="muted">Spelregels: enveloppen gaan pas open als het portaal dat zegt. Kies per ronde een <b>teamleider van dienst</b> die na overleg de knoop doorhakt. Onderbrekingen moeten binnen 60 seconden beantwoord worden.</p>
+  <label for="tn"><b>Naam van jullie team</b></label><div class="row" style="margin-top:6px"><input id="tn" maxlength="30" placeholder="Bijv. Team Fundering" value="${esc(S.team)}"><button id="go">Start de werkdag</button></div></section>`;
+  $("go").onclick=()=>{const v=$("tn").value.trim();if(!v){$("tn").focus();return}S.team=v;S.start=Date.now();S.round=1;S.rStart=Date.now();S.phase="task";save();render()};
+}
+function viewTask(r){
+  const h=S.hints[r.n]||0;
+  return `<section class="card"><h2>Ronde ${r.n} · ${r.title}</h2><p>${r.intro}</p>
+  <div class="env">${envIcon}<div><b>Open nu envelop ${r.env}.</b><br>${r.task}</div></div>
+  <p class="muted">Tip: kijk ook in de inbox. Daar staat informatie die je nodig hebt.</p>
+  <form class="code" id="cf"><label for="ci" class="sr"><b>Code</b></label><input id="ci" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code van 4 cijfers"><button>Controleer code</button></form>
+  <div class="msg" id="cm" aria-live="polite"></div>
+  <div style="margin-top:20px"><button class="ghost" id="hb" ${h>=3?"disabled":""}>Hint ${Math.min(h+1,3)} van 3</button>
+  ${r.hints.slice(0,h).map((t,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${t}</div>`).join("")}</div></section>`;
+}
+function viewDil(r){
+  return `<section class="card"><p class="msg yes">Code klopt. Je hebt letter <b>${r.letter}</b> verdiend.</p><h2>Dilemma</h2><p>${r.dil.q}</p>
+  <p class="muted">Overleg kort. De teamleider van dienst hakt de knoop door. Er is geen goed of fout antwoord.</p>
+  <div class="opts">${r.dil.o.map((o,i)=>`<button class="opt" data-d="${i}"><b>${"ABC"[i]}</b><span>${o.l}</span></button>`).join("")}</div></section>`;
+}
+function viewCons(r){
+  const c=S.last||{};
+  return `<section class="card"><h2>Gevolg</h2><p style="font-size:18px">${esc(c.c||"")}</p>
+  <div class="row"><button id="nx">${S.round<4?"Door naar ronde "+(S.round+1):"Naar 17:00: werkdag afsluiten"}</button></div></section>`;
+}
+function viewFinal(){
+  return `<section class="card"><h2>17:00 · Werkdag afsluiten</h2><p>Je hebt vier letters verzameld: <b style="font:800 26px Archivo,sans-serif;letter-spacing:.2em">${S.letters.join(" ")}</b></p>
+  <p>Welk woord sluit de werkdag af? Petra liet in envelop 1 een post-it achter die je kan helpen.</p>
+  <form class="code" id="ff"><input id="fi" maxlength="4" autocomplete="off" aria-label="Eindwoord van 4 letters"><button>Sluit de werkdag af</button></form><div class="msg" id="fm" aria-live="polite"></div>
+  <div style="margin-top:20px"><button class="ghost" id="fh" ${(S.hints[5]||0)>=3?"disabled":""}>Hint</button>
+  ${["Zet de vier letters in een andere volgorde.","Lees de post-it van Petra nog eens: wat vergat zij zelf te nemen?","RUST."].slice(0,S.hints[5]||0).map((t,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${t}</div>`).join("")}</div></section>`;
+}
+function meterTxt(k,v){
+  const t={T:["Het team voelt zich gezien en gesteund.","Het team twijfelt of je echt voor ze staat.","Het vertrouwen van het team staat onder druk."],
+  R:["Het project en de kwaliteit liggen op koers.","Het project loopt, maar niet vanzelf.","Planning en kwaliteit lijden onder je keuzes."],
+  D:["Marco vertrouwt erop dat jij de afdeling draagt.","Marco kijkt de kat uit de boom.","Marco vraagt zich af of hij op je kan rekenen."],
+  E:["Je hebt nog energie over voor morgen.","Je bent moe, maar het gaat nog.","Je batterij is bijna leeg. Net als die van Petra."]};
+  return t[k][v>=60?0:v>40?1:2];
+}
+function viewEnd(){
+  const names={T:"Team",R:"Resultaat",D:"Directie",E:"Energie"};
+  const tot=Object.values(S.hints).reduce((a,b)=>a+b,0);
+  return `<section class="card"><h1>Werkdag afgesloten</h1><p style="font-size:18px"><b>${esc(S.team)}</b> sloot de dag af na ${mm((S.end-S.start)/1000)} (min:sec), met ${tot} hint${tot===1?"":"s"}.</p>
+  <div class="env">${envIcon}<div><b>Laat dit scherm zien aan de begeleider en haal envelop 5.</b><br>Maak eerst een foto van dit scherm voor de nabespreking.</div></div>
+  <h2>Jullie profiel als teamleider</h2><p class="muted">Elke keuze had een prijs. Geen enkele route geeft vier hoge meters.</p>
+  ${["T","R","D","E"].map(k=>{const v=S.m[k];return `<div class="meter"><b>${names[k]}</b><div class="bar" role="img" aria-label="${names[k]} ${v} van 100"><i class="${v<=40?"lo":v>=60?"hi":""}" style="width:${v}%"></i></div><span>${v}</span></div><p class="muted" style="margin:-4px 0 10px 122px">${meterTxt(k,v)}</p>`}).join("")}
+  <h2 style="margin-top:24px">Jullie keuzes</h2><ol class="log">${S.choices.map(c=>`<li><b>${esc(c.w)}:</b> ${esc(c.l)}</li>`).join("")}</ol>
+  <div class="row"><button class="ghost" id="cp">Kopieer samenvatting</button><span class="msg" id="cpm"></span></div></section>`;
+}
+function viewInbox(){
+  const l=allMails();const open=S.openMail;
+  return `<div class="mail">${l.map(m=>`<button class="mrow ${S.read.includes(m.id)?"":"new"}" data-m="${m.id}"><span class="f">${esc(m.f)}</span><span>${esc(m.s)}</span><span class="t">${m.t}</span></button>${open===m.id?`<div class="mbody">${esc(m.b)}</div>`:""}`).join("")}</div>`;
+}
+function viewLog(){
+  if(!S.choices.length)return `<section class="card"><p class="muted">Nog geen keuzes gemaakt.</p></section>`;
+  return `<section class="card"><h2>Logboek</h2><ol class="log">${S.choices.map(c=>`<li><b>${esc(c.w)}:</b> ${esc(c.l)}<br><span class="muted">${esc(c.c)}</span></li>`).join("")}</ol></section>`;
+}
+function render(){
+  $("teamChip").textContent=S.team?"Team: "+S.team:"";
+  $("storyTime").textContent=S.round===0?"07:30":S.round>=5?"17:00":cur().time;
+  if(S.round===0){viewStart();return}
+  app.style.display="";
+  let main="";
+  if(S.tab==="inbox")main=viewInbox();else if(S.tab==="log")main=viewLog();
+  else if(S.end)main=viewEnd();
+  else if(S.round>=5)main=viewFinal();
+  else{const r=cur();main=S.phase==="task"?viewTask(r):S.phase==="dil"?viewDil(r):viewCons(r)}
+  app.innerHTML=rail()+`<div>${tabs()}${main}</div>`;
+  bind();
+}
+function bind(){
+  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;save();render()});
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const id=b.dataset.m;S.openMail=S.openMail===id?null:id;if(!S.read.includes(id))S.read.push(id);save();render()});
+  const cf=$("cf");if(cf)cf.onsubmit=e=>{e.preventDefault();const r=cur(),v=$("ci").value.trim();
+    if(v===r.code){S.letters[r.n-1]=r.letter;S.phase="dil";save();render()}
+    else{S.attempts++;save();const m=$("cm");m.className="msg no";m.textContent=v.length<4?"Een code heeft 4 cijfers.":"Die code klopt niet. Kijk nog eens goed.";cf.classList.remove("shake");void cf.offsetWidth;cf.classList.add("shake")}};
+  const hb=$("hb");if(hb)hb.onclick=()=>{const n=cur().n;S.hints[n]=Math.min(3,(S.hints[n]||0)+1);save();render()};
+  app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const r=cur(),o=r.dil.o[+b.dataset.d];apply(o.e);S.choices.push({w:"Dilemma "+r.n+" ("+r.title+")",l:o.l,c:o.c});S.last=o;S.phase="cons";save();render()});
+  const nx=$("nx");if(nx)nx.onclick=()=>{const r=cur();if(!S.intDone[r.n]){showInt(r,true);return}advance()};
+  const ff=$("ff");if(ff)ff.onsubmit=e=>{e.preventDefault();const v=$("fi").value.trim().toUpperCase();const m=$("fm");
+    if(v==="RUST"){S.end=Date.now();save();render()}else{m.className="msg no";m.textContent="Dat woord opent de deur niet.";ff.classList.remove("shake");void ff.offsetWidth;ff.classList.add("shake")}};
+  const fh=$("fh");if(fh)fh.onclick=()=>{S.hints[5]=Math.min(3,(S.hints[5]||0)+1);save();render()};
+  const cp=$("cp");if(cp)cp.onclick=async()=>{const t=`${S.team} – Een dag als teamleider\nTijd: ${mm((S.end-S.start)/1000)}\nTeam ${S.m.T} · Resultaat ${S.m.R} · Directie ${S.m.D} · Energie ${S.m.E}\n`+S.choices.map(c=>`- ${c.w}: ${c.l}`).join("\n");
+    try{await navigator.clipboard.writeText(t);$("cpm").textContent="Gekopieerd."}catch(e){$("cpm").textContent="Kopiëren lukt hier niet; maak een foto."}};
+}
+function advance(){S.round++;S.phase="task";S.rStart=Date.now();S.tab="opdracht";S.attempts=0;save();render()}
+
+let iTimer=null,iLeft=0,iAfter=false;
+function showInt(r,thenAdvance){
+  if($("intModal").classList.contains("on"))return;
+  iAfter=!!thenAdvance;iLeft=60;const it=r.intr;
+  $("intBox").innerHTML=`<p class="muted" style="margin:0">Onderbreking</p><h2 id="intTitle">${it.f}</h2><p style="font-size:18px">${it.q}</p><div class="cnt" id="ic" aria-live="off">60</div>
+  <div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${o.l}</span></button>`).join("")}</div>`;
+  $("intModal").classList.add("on");
+  $("intBox").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>doneInt(r,it.o[+b.dataset.i]));
+  $("intBox").querySelector("button").focus();
+  iTimer=setInterval(()=>{iLeft--;const c=$("ic");if(c)c.textContent=iLeft;if(iLeft<=0)doneInt(r,{l:"Niet gereageerd",e:it.to.e,c:it.to.c})},1000);
+}
+function doneInt(r,o){
+  clearInterval(iTimer);apply(o.e);S.intDone[r.n]=true;S.choices.push({w:"Onderbreking "+r.n+" ("+r.intr.f+")",l:o.l,c:o.c});save();
+  $("intBox").innerHTML=`<p class="muted" style="margin:0">Onderbreking</p><h2>${r.intr.f}</h2><p style="font-size:18px">${esc(o.c)}</p><div class="row"><button id="ib">Terug aan het werk</button></div>`;
+  $("ib").focus();$("ib").onclick=()=>{$("intModal").classList.remove("on");if(iAfter)advance();else render()};
+}
+function tick(){
+  if(S.start&&!S.end)$("elapsed").textContent=mm((Date.now()-S.start)/1000);
+  else if(S.end)$("elapsed").textContent=mm((S.end-S.start)/1000);
+  if(S.round>=1&&S.round<=4&&!S.end){const r=cur();if(!S.intDone[r.n]&&Date.now()-S.rStart>r.intr.after*1000)showInt(r,false)}
+}
+setInterval(tick,1000);
+
+$("facBtn").onclick=()=>{
+  $("facBox").innerHTML=`<h2 id="facTitle">Begeleidersmenu</h2><form id="pf" class="row"><input id="pi" type="password" aria-label="Pincode" placeholder="Pincode"><button>Openen</button><button type="button" class="ghost" id="fx">Sluiten</button></form><div id="fb"></div>`;
+  $("facModal").classList.add("on");$("pi").focus();
+  $("fx").onclick=()=>$("facModal").classList.remove("on");
+  $("pf").onsubmit=e=>{e.preventDefault();if($("pi").value.trim().toUpperCase()!=="KRAAN"){$("fb").innerHTML=`<p class="msg no">Onjuiste pincode.</p>`;return}
+    const r=S.round>=1&&S.round<=4?cur():null;
+    $("fb").innerHTML=`<p>Team: <b>${esc(S.team||"–")}</b> · ronde ${S.round||"–"} · fase ${S.end?"klaar":S.phase} · foute pogingen deze ronde: ${S.attempts}</p>
+    ${r?`<p>Code ronde ${r.n}: <b>${r.code}</b> · letter ${r.letter}</p>`:S.round>=5?"<p>Eindwoord: <b>RUST</b></p>":""}
+    <p class="muted">Meters nu: Team ${S.m.T} · Resultaat ${S.m.R} · Directie ${S.m.D} · Energie ${S.m.E}</p>
+    <div class="row">${r&&S.phase==="task"?`<button id="sk">Puzzel overslaan</button>`:""}${r&&!S.intDone[r.n]?`<button class="ghost" id="si">Onderbreking nu tonen</button>`:""}<button class="ghost" id="rs">Spel resetten</button></div><p class="msg" id="rm"></p>`;
+    const sk=$("sk");if(sk)sk.onclick=()=>{S.letters[r.n-1]=r.letter;S.phase="dil";S.tab="opdracht";save();$("facModal").classList.remove("on");render()};
+    const si=$("si");if(si)si.onclick=()=>{$("facModal").classList.remove("on");showInt(r,false)};
+    let armed=false;$("rs").onclick=()=>{if(!armed){armed=true;$("rm").textContent="Klik nogmaals om alles te wissen.";return}S=fresh();save();$("facModal").classList.remove("on");render()};
+  };
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("facModal").classList.contains("on"))$("facModal").classList.remove("on")});
+render();
+}
+</script>
+</body>
+</html>
