@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Managersportaal Kraanvogel Bouw</title>
+<title>Managersportaal Bouwbedrijf de Hoge kraan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -85,79 +85,79 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px so
 {
 const R=[
 {n:1,title:"De agenda",time:"07:30",env:1,letter:"S",code:"7391",
- intro:"Maandagochtend, 07:30. Je zit voor het eerst achter het bureau van Petra. Haar agenda voor vandaag is een chaos: zes afspraken moeten nog een plek krijgen.",
+ intro:"Maandagochtend, 07:30. Je zit voor het eerst achter het bureau van Stéphanie van Seters. Zijn agenda voor vandaag is een chaos: zes afspraken moeten nog een plek krijgen.",
  task:"Open envelop 1. Leg de zes afspraakkaartjes op het agendabord. In de inbox staan de mails met de voorwaarden. Elk kaartje heeft een cijfer in de hoek: de cijfers van de eerste vier tijdsloten (08:30, 10:00, 11:30, 13:00) vormen de code.",
- hints:["Begin met de afspraken die maar op één plek kunnen: het directieoverleg en alles wat pas na de lunch kan.","Henk is er pas vanaf 13:00, Fatima pas na 14:00. Dus teamoverleg om 13:00 en het inwerkgesprek om 14:30.","Leverancier om 10:00, bouwvergadering om 11:30, HR-gesprek met Linda om 08:30. Code: 7391."],
+ hints:["Begin met de afspraken die maar op één plek kunnen: het directieoverleg en alles wat pas na de lunch kan.","Schelto is er pas vanaf 13:00, Isabel pas na 14:00. Dus teamoverleg om 13:00 en het inwerkgesprek om 14:30.","Leverancier om 10:00, bouwvergadering om 11:30, HR-gesprek met Henri de Pater om 08:30. Code: 7391."],
  mails:[
- {f:"Marco Hendriks",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is Petra vrijdag uitgevallen. Ik weet nog niet hoe lang ze weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nSucces,\nMarco Hendriks\nVestigingsdirecteur"},
- {f:"Henk Bosman",s:"Maandag",b:"Hoi,\n\nIk zit vanochtend bij de fysio, ik ben er vanaf 13:00. Bij het teamoverleg wil ik er wel bij zijn, er moet het een en ander gezegd worden.\n\nHenk"},
- {f:"Nadia Bakker (HR)",s:"Gesprek met Linda",b:"Hallo,\n\nHet re-integratiegesprek met Linda staat nog voor vandaag. Ik wil daar graag bij zijn, maar ik kan alleen vanochtend: vanaf de lunch zit ik op de vestiging in Tiel.\n\nGroet, Nadia"},
- {f:"Fatima El Amrani",s:"Cursus vandaag",b:"Hoi,\n\nIk zit vandaag tot 14:00 bij de cursus Bouwbesluit. Petra zou daarna mijn inwerkgesprek doen. Gaat dat nog door? Ik heb eigenlijk nog veel vragen…\n\nFatima"},
- {f:"Kees van Leeuwen",s:"Bouwvergadering De Watertoren",b:"Bouwvergadering vandaag, maar dan wel in de ochtend. 's Middags sta ik op de bouw in Leerdam.\n\nEn neem een oplossing mee voor die kozijnen van blok B. Zo kan ik niet verder.\n\nKees"},
- {f:"Joost Kramer",s:"Re: kozijnen",b:"Hoi,\n\nDe leverancier (Kozijnfabriek Lingezicht) is pas vanaf 10:00 bereikbaar. Lijkt me goed als je ze belt vóór de bouwvergadering, dan kun je Kees meteen vertellen wat de oplossing is.\n\nJoost"},
- {f:"Sanne Visser",s:"Kan ik helpen?",b:"Hoi!\n\nIk zag dat Petra er niet is. Als je wilt, neem ik het weekrapport voor Marco over. Ik heb het vaker gedaan. Ik zit deze week wel vol, maar dat lukt wel.\n\nSanne"},
- {f:"Ruben de Graaf",s:"BIM en Henk",b:"Even een heads-up: het gaat zo niet langer met Henk en het BIM-model. Ik wil het er vandaag in het teamoverleg over hebben.\n\nRuben"}],
- dil:{q:"Het weekrapport voor Marco kost twee uur en moet om 17:00 klaar zijn. Het past niet meer in de agenda. Wat doe je?",
-  o:[{l:"Delegeer het aan Sanne, die het zelf aanbood.",e:{T:5,E:5},c:"Sanne straalt: eindelijk vertrouwen. Om 21:47 komt haar mail binnen met het rapport. Het ziet er goed uit. Het tijdstip ook?"},
-     {l:"Maak het vanavond zelf thuis af.",e:{R:5,D:5,E:-15},c:"Om 23:10 verstuur je het rapport. Marco reageert de volgende ochtend met een duim. Je slaapt slecht."},
-     {l:"Bel Marco, leg uit waarom en vraag uitstel tot woensdag.",e:{D:-5,E:5},c:"Marco zucht. \"Prima, maar dan wil ik woensdag ook een plan voor de afdeling.\" Je hebt ruimte gekocht, en een nieuwe verwachting."}]},
- intr:{after:360,f:"Fatima staat in de deuropening",q:"\"Sorry, heb je heel even? Ik weet niet welke versie van de tekening ik moet gebruiken voor het inkooppakket.\"",
-  o:[{l:"Help haar nu, 5 minuten.",e:{T:5,E:-5},c:"Fatima is opgelucht. Jij bent je draad kwijt."},
-     {l:"\"Vraag het even aan Henk.\"",e:{R:-5},c:"Fatima durft Henk niets te vragen en gokt. Het is de verkeerde versie."},
-     {l:"\"Kom om 14:30 maar terug.\"",e:{T:-5},c:"Fatima knikt en loopt weg. Ze komt niet meer terug."}],
-  to:{e:{T:-5},c:"Je reageerde niet. Fatima wacht even en druipt af."}}},
+ {f:"Kasper Doppen",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is Stéphanie van Seters vrijdag uitgevallen. Ik weet nog niet hoe lang ze weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nSucces,\nKasper Doppen\nVestigingsdirecteur"},
+ {f:"Schelto Blanken",s:"Maandag",b:"Hoi,\n\nIk zit vanochtend bij de fysio, ik ben er vanaf 13:00. Bij het teamoverleg wil ik er wel bij zijn, er moet het een en ander gezegd worden.\n\nSchelto"},
+ {f:"Guido van den Berg (HR)",s:"Gesprek met Henri de Pater",b:"Hallo,\n\nHet re-integratiegesprek met Henri de Pater staat nog voor vandaag. Ik wil daar graag bij zijn, maar ik kan alleen vanochtend: vanaf de lunch zit ik op de vestiging in Tiel.\n\nGroet, Guido"},
+ {f:"Isabel de Bruijn",s:"Cursus vandaag",b:"Hoi,\n\nIk zit vandaag tot 14:00 bij de cursus Bouwbesluit. Stéphanie van Seters zou daarna mijn inwerkgesprek doen. Gaat dat nog door? Ik heb eigenlijk nog veel vragen…\n\nIsabel"},
+ {f:"Marlien Schuurmans",s:"Bouwvergadering De Watertoren",b:"Bouwvergadering vandaag, maar dan wel in de ochtend. 's Middags sta ik op de bouw in Leerdam.\n\nEn neem een oplossing mee voor die kozijnen van blok B. Zo kan ik niet verder.\n\nMarlien"},
+ {f:"Bruno Brandsen",s:"Re: kozijnen",b:"Hoi,\n\nDe leverancier (Kozijnfabriek Lingezicht) is pas vanaf 10:00 bereikbaar. Lijkt me goed als je ze belt vóór de bouwvergadering, dan kun je Marlien meteen vertellen wat de oplossing is.\n\nBruno"},
+ {f:"Lynette Haksel",s:"Kan ik helpen?",b:"Hoi!\n\nIk zag dat Stéphanie van Seters er niet is. Als je wilt, neem ik het weekrapport voor Kasper over. Ik heb het vaker gedaan. Ik zit deze week wel vol, maar dat lukt wel.\n\nLynette"},
+ {f:"Moos Schoemacher",s:"BIM en Schelto",b:"Even een heads-up: het gaat zo niet langer met Schelto en het BIM-model. Ik wil het er vandaag in het teamoverleg over hebben.\n\nMoos"}],
+ dil:{q:"Het weekrapport voor Kasper kost twee uur en moet om 17:00 klaar zijn. Het past niet meer in de agenda. Wat doe je?",
+  o:[{l:"Delegeer het aan Lynette, die het zelf aanbood.",e:{T:5,E:5},c:"Lynette straalt: eindelijk vertrouwen. Om 21:47 komt haar mail binnen met het rapport. Het ziet er goed uit. Het tijdstip ook?"},
+     {l:"Maak het vanavond zelf thuis af.",e:{R:5,D:5,E:-15},c:"Om 23:10 verstuur je het rapport. Kasper reageert de volgende ochtend met een duim. Je slaapt slecht."},
+     {l:"Bel Kasper, leg uit waarom en vraag uitstel tot woensdag.",e:{D:-5,E:5},c:"Kasper zucht. \"Prima, maar dan wil ik woensdag ook een plan voor de afdeling.\" Je hebt ruimte gekocht, en een nieuwe verwachting."}]},
+ intr:{after:360,f:"Isabel staat in de deuropening",q:"\"Sorry, heb je heel even? Ik weet niet welke versie van de tekening ik moet gebruiken voor het inkooppakket.\"",
+  o:[{l:"Help haar nu, 5 minuten.",e:{T:5,E:-5},c:"Isabel is opgelucht. Jij bent je draad kwijt."},
+     {l:"\"Vraag het even aan Schelto.\"",e:{R:-5},c:"Isabel durft Schelto niets te vragen en gokt. Het is de verkeerde versie."},
+     {l:"\"Kom om 14:30 maar terug.\"",e:{T:-5},c:"Isabel knikt en loopt weg. Ze komt niet meer terug."}],
+  to:{e:{T:-5},c:"Je reageerde niet. Isabel wacht even en druipt af."}}},
 {n:2,title:"De bouwvergadering",time:"11:30",env:2,letter:"R",code:"3468",
- intro:"11:30, keet op de bouwplaats van De Watertoren. De kozijnen van blok B passen niet. Uitvoerder Kees is woedend en wil precies weten wat er fout ging.",
+ intro:"11:30, keet op de bouwplaats van De Watertoren. De kozijnen van blok B passen niet. Uitvoerder Marlien is woedend en wil precies weten wat er fout ging.",
  task:"Open envelop 2. Vergelijk de kozijnstaat uit het bestek met de orderbevestiging van de leverancier. Vier kozijntypen zijn fout besteld. De typenummers van die vier (K01 t/m K08), van laag naar hoog, vormen de code. Voorbeeld: fout zijn K02, K05, K06 en K07 → code 2567.",
  hints:["Vergelijk per typenummer, niet per regel: de leverancier zet de regels in een andere volgorde.","Let op vier dingen: maat (breedte × hoogte), draairichting, kleur (RAL) en aantal.","Fout zijn K03 (maat omgedraaid), K04 (draairichting), K06 (aantal) en K08 (kleur). Code: 3468."],
  mails:[
- {f:"Kees van Leeuwen",s:"KOZIJNEN BLOK B",b:"De helft past niet of klopt niet. Mijn timmerlui staan stil en dat kost geld.\n\nIk wil die Joost niet meer op mijn project. Zoek uit welke typen fout zijn, ik wil het precies weten.\n\nKees"},
+ {f:"Marlien Schuurmans",s:"KOZIJNEN BLOK B",b:"De helft past niet of klopt niet. Mijn timmerlui staan stil en dat kost geld.\n\nIk wil die Bruno niet meer op mijn project. Zoek uit welke typen fout zijn, ik wil het precies weten.\n\nMarlien"},
  {f:"Ilse Jansen",s:"Herstel kozijnen",b:"Hoi,\n\nDe leverancier kan de foute kozijnen binnen 5 werkdagen opnieuw leveren met een spoedtoeslag van € 4.800 (ten laste van jouw afdeling). Regulier duurt het 3 weken. De corporatie verwacht de oplevering op tijd.\n\nIlse Jansen\nProjectleider De Watertoren"},
- {f:"Joost Kramer",s:"Sorry",b:"Ik heb de bestelling vorige maand ingevoerd. Ik snap niet hoe dit kan gebeuren. Ik slaap slecht sinds de kleine er is, misschien heb ik iets over het hoofd gezien.\n\nHet spijt me echt.\nJoost"}],
- dil:{q:"In de vergadering eist Kees dat Joost van het project af gaat. Iedereen kijkt naar jou. Wat doe je?",
-  o:[{l:"Neem de fout op je als afdeling, zeg dat jij voor herstel zorgt en praat daarna onder vier ogen met Joost.",e:{T:10,E:-5},c:"Kees bromt, maar accepteert het. Na de vergadering vertelt Joost dat hij al weken slecht slaapt. Hij is je dankbaar. Jij ligt nu onder het vergrootglas."},
-     {l:"Haal Joost van het project; Sanne neemt het over.",e:{R:5,D:5,T:-10},c:"Kees is tevreden. Sanne krijgt er een project bij. Joost meldt zich dinsdag ziek."},
-     {l:"Laat Joost de fout zelf uitleggen aan Kees.",e:{T:-10,D:-5},c:"Joost staat te stamelen en Kees gaat los. Na afloop belt Kees met Marco om zijn beklag te doen."}]},
- intr:{after:360,f:"Je telefoon gaat: Marco Hendriks",q:"\"Ik hoor van Ilse dat er gedoe is met kozijnen. Moet ik me zorgen maken?\"",
+ {f:"Bruno Brandsen",s:"Sorry",b:"Ik heb de bestelling vorige maand ingevoerd. Ik snap niet hoe dit kan gebeuren. Ik slaap slecht sinds de kleine er is, misschien heb ik iets over het hoofd gezien.\n\nHet spijt me echt.\nBruno"}],
+ dil:{q:"In de vergadering eist Marlien dat Bruno van het project af gaat. Iedereen kijkt naar jou. Wat doe je?",
+  o:[{l:"Neem de fout op je als afdeling, zeg dat jij voor herstel zorgt en praat daarna onder vier ogen met Bruno.",e:{T:10,E:-5},c:"Marlien bromt, maar accepteert het. Na de vergadering vertelt Bruno dat hij al weken slecht slaapt. Hij is je dankbaar. Jij ligt nu onder het vergrootglas."},
+     {l:"Haal Bruno van het project; Lynette neemt het over.",e:{R:5,D:5,T:-10},c:"Marlien is tevreden. Lynette krijgt er een project bij. Bruno meldt zich dinsdag ziek."},
+     {l:"Laat Bruno de fout zelf uitleggen aan Marlien.",e:{T:-10,D:-5},c:"Bruno staat te stamelen en Marlien gaat los. Na afloop belt Marlien met Kasper om zijn beklag te doen."}]},
+ intr:{after:360,f:"Je telefoon gaat: Kasper Doppen",q:"\"Ik hoor van Ilse dat er gedoe is met kozijnen. Moet ik me zorgen maken?\"",
   o:[{l:"Eerlijk: \"Er is een fout gemaakt. Ik heb een herstelplan en koppel vanmiddag terug.\"",e:{D:5},c:"\"Helder. Fijn dat je het meteen zegt.\""},
-     {l:"\"Nee hoor, alles onder controle.\"",e:{D:-10},c:"\"Mooi.\" Om 15:00 hoort Marco via Ilse het hele verhaal."},
-     {l:"Niet opnemen: je zit midden in de vergadering.",e:{R:5,D:-5},c:"De vergadering loopt door. Marco belt nog twee keer en stuurt dan een sms: \"Bel me.\""}],
-  to:{e:{D:-5},c:"Je liet de telefoon overgaan. Marco stuurt een sms: \"Bel me.\""}}},
+     {l:"\"Nee hoor, alles onder controle.\"",e:{D:-10},c:"\"Mooi.\" Om 15:00 hoort Kasper via Ilse het hele verhaal."},
+     {l:"Niet opnemen: je zit midden in de vergadering.",e:{R:5,D:-5},c:"De vergadering loopt door. Kasper belt nog twee keer en stuurt dan een sms: \"Bel me.\""}],
+  to:{e:{D:-5},c:"Je liet de telefoon overgaan. Kasper stuurt een sms: \"Bel me.\""}}},
 {n:3,title:"Het teamoverleg",time:"13:00",env:3,letter:"T",code:"1342",
- intro:"13:00, teamoverleg. Iedereen is er, behalve Linda. HR wil voor de ontwikkelgesprekken weten hoe jij elke medewerker gaat aansturen.",
- task:"Open envelop 3. Lees de mail van Nadia in de inbox, de zes personeelskaarten en de modelkaart. Bepaal voor Fatima, Joost, Sanne en Henk welke stijl (1 t/m 4) past bij de taak die nu bij hen ligt. De vier stijlnummers in die volgorde vormen de code.",
- hints:["Kijk per persoon naar twee dingen: kan hij of zij deze taak al (competentie), en wil hij of zij het nu (betrokkenheid)?","Fatima kan het nog niet, maar wil graag. Sanne kan het en wil het.","Fatima 1 (Instrueren), Joost 3 (Steunen), Sanne 4 (Delegeren), Henk 2 (Coachen). Code: 1342."],
+ intro:"13:00, teamoverleg. Iedereen is er, behalve Henri de Pater. HR wil voor de ontwikkelgesprekken weten hoe jij elke medewerker gaat aansturen.",
+ task:"Open envelop 3. Lees de mail van Guido in de inbox, de zes personeelskaarten en de modelkaart. Bepaal voor Isabel, Bruno, Lynette en Schelto welke stijl (1 t/m 4) past bij de taak die nu bij hen ligt. De vier stijlnummers in die volgorde vormen de code.",
+ hints:["Kijk per persoon naar twee dingen: kan hij of zij deze taak al (competentie), en wil hij of zij het nu (betrokkenheid)?","Isabel kan het nog niet, maar wil graag. Lynette kan het en wil het.","Isabel 1 (Instrueren), Bruno 3 (Steunen), Lynette 4 (Delegeren), Schelto 2 (Coachen). Code: 1342."],
  mails:[
- {f:"Nadia Bakker (HR)",s:"Voorbereiding ontwikkelgesprekken",b:"Hallo,\n\nVoor de ontwikkelgesprekken wil ik weten welke stijl van leidinggeven je kiest voor de taak die nu bij deze vier medewerkers ligt:\n\n1. Fatima – zelfstandig een inkooppakket opstellen\n2. Joost – de planning van blok C maken\n3. Sanne – de coördinatie van de weekplanning overnemen\n4. Henk – zijn tekenwerk voortaan in het BIM-model doen\n\nGebruik de modelkaart en geef de stijlnummers in deze volgorde.\n\nGroet, Nadia"},
- {f:"Ruben de Graaf",s:"Het is genoeg",b:"Ik zeg het maar eerlijk: ik heb een aanbod van een andere werkgever. Als Henk vanaf februari niet in het BIM-model werkt, dan ga ik. Ik ben het zat om alles twee keer te doen.\n\nRuben"},
- {f:"Henk Bosman",s:"Re: BIM",b:"Ik heb nog twee jaar tot mijn pensioen. Ik ga niet meer alles omgooien voor dat computergedoe. Ik weet hoe je een gebouw neerzet, dat is toch wat telt?\n\nHenk"}],
- dil:{q:"In het teamoverleg loopt het hoog op tussen Henk en Ruben. Ruben: \"Of Henk werkt vanaf februari in BIM, of ik vertrek.\" Henk: \"Ik ga niet alles omgooien.\" Wat doe je?",
-  o:[{l:"Bemiddel: koppel Henk en Ruben als duo (bouwkennis tegen BIM-kennis), met afspraken en een evaluatie over zes weken.",e:{T:10,E:-10},c:"Allebei stemmen ze aarzelend in. Het kost je de komende weken veel gesprekken. Ruben zegt het aanbod voorlopig af."},
-     {l:"Hak de knoop door: BIM is per 1 februari verplicht voor iedereen, Henk krijgt opnieuw training.",e:{R:10,D:5,T:-5},c:"Duidelijkheid. Ruben blijft. Henk zegt de rest van de middag niets meer en loopt om 16:00 zonder groeten weg."},
-     {l:"Stel Henk tot zijn pensioen vrij van BIM; de anderen nemen dat werk over.",e:{T:-10,R:-5,E:5},c:"Henk is opgelucht. Ruben pakt zijn spullen en zegt: \"Dan weet ik genoeg.\" Sanne en Joost krijgen er werk bij."}]},
- intr:{after:360,f:"Je telefoon gaat: Linda Mulder",q:"\"Ik voel me toch weer niet goed. Ik meld me ziek.\" Vanochtend maakten jullie nog afspraken over haar terugkeer.",
+ {f:"Guido van den Berg (HR)",s:"Voorbereiding ontwikkelgesprekken",b:"Hallo,\n\nVoor de ontwikkelgesprekken wil ik weten welke stijl van leidinggeven je kiest voor de taak die nu bij deze vier medewerkers ligt:\n\n1. Isabel – zelfstandig een inkooppakket opstellen\n2. Bruno – de planning van blok C maken\n3. Lynette – de coördinatie van de weekplanning overnemen\n4. Schelto – zijn tekenwerk voortaan in het BIM-model doen\n\nGebruik de modelkaart en geef de stijlnummers in deze volgorde.\n\nGroet, Guido"},
+ {f:"Moos Schoemacher",s:"Het is genoeg",b:"Ik zeg het maar eerlijk: ik heb een aanbod van een andere werkgever. Als Schelto vanaf februari niet in het BIM-model werkt, dan ga ik. Ik ben het zat om alles twee keer te doen.\n\nMoos"},
+ {f:"Schelto Bosman",s:"Re: BIM",b:"Ik heb nog twee jaar tot mijn pensioen. Ik ga niet meer alles omgooien voor dat computergedoe. Ik weet hoe je een gebouw neerzet, dat is toch wat telt?\n\nSchelto"}],
+ dil:{q:"In het teamoverleg loopt het hoog op tussen Schelto en Moos. Moos: \"Of Schelto werkt vanaf februari in BIM, of ik vertrek.\" Schelto: \"Ik ga niet alles omgooien.\" Wat doe je?",
+  o:[{l:"Bemiddel: koppel Schelto en Moos als duo (bouwkennis tegen BIM-kennis), met afspraken en een evaluatie over zes weken.",e:{T:10,E:-10},c:"Allebei stemmen ze aarzelend in. Het kost je de komende weken veel gesprekken. Moos zegt het aanbod voorlopig af."},
+     {l:"Hak de knoop door: BIM is per 1 februari verplicht voor iedereen, Schelto krijgt opnieuw training.",e:{R:10,D:5,T:-5},c:"Duidelijkheid. Moos blijft. Schelto zegt de rest van de middag niets meer en loopt om 16:00 zonder groeten weg."},
+     {l:"Stel Schelto tot zijn pensioen vrij van BIM; de anderen nemen dat werk over.",e:{T:-10,R:-5,E:5},c:"Schelto is opgelucht. Moos pakt zijn spullen en zegt: \"Dan weet ik genoeg.\" Lynette en Bruno krijgen er werk bij."}]},
+ intr:{after:360,f:"Je telefoon gaat: Henri de Pater Mulder",q:"\"Ik voel me toch weer niet goed. Ik meld me ziek.\" Vanochtend maakten jullie nog afspraken over haar terugkeer.",
   o:[{l:"Wens haar beterschap en volg het verzuimprotocol (bedrijfsarts inschakelen).",e:{},c:"Correct afgehandeld. Wat er echt speelt, weet je niet."},
-     {l:"Vraag rustig of er meer speelt dan alleen haar gezondheid.",e:{T:5,E:-5},c:"Het blijft even stil. Dan vertelt Linda dat ze thuis voor haar zieke moeder zorgt. Jullie spreken morgen verder."},
-     {l:"\"Alweer? We hadden vanochtend toch afspraken gemaakt?\"",e:{T:-10},c:"Linda hangt op. Een uur later belt HR: Linda voelt zich niet serieus genomen."}],
-  to:{e:{T:-5},c:"Je liet de telefoon overgaan. Linda spreekt de voicemail in."}}},
+     {l:"Vraag rustig of er meer speelt dan alleen haar gezondheid.",e:{T:5,E:-5},c:"Het blijft even stil. Dan vertelt Henri de Pater dat ze thuis voor haar zieke moeder zorgt. Jullie spreken morgen verder."},
+     {l:"\"Alweer? We hadden vanochtend toch afspraken gemaakt?\"",e:{T:-10},c:"Henri de Pater hangt op. Een uur later belt HR: Henri de Pater voelt zich niet serieus genomen."}],
+  to:{e:{T:-5},c:"Je liet de telefoon overgaan. Henri de Pater spreekt de voicemail in."}}},
 {n:4,title:"Het directieoverleg",time:"16:00",env:4,letter:"U",code:"6284",
- intro:"16:00, directieoverleg. Marco komt meteen ter zake: de vestiging moet bezuinigen, en jouw afdeling levert € 34.000 in.",
+ intro:"16:00, directieoverleg. Kasper komt meteen ter zake: de vestiging moet bezuinigen, en jouw afdeling levert € 34.000 in.",
  task:"Open envelop 4. Kies uit de negen maatregelen precies vier die samen exact € 34.000 opleveren. Maatregelen die in strijd zijn met het toetsingskader mogen niet. Zet de nummers van de vier maatregelen op volgorde van grootste naar kleinste besparing: dat is de code.",
  hints:["Lees eerst het toetsingskader: sommige maatregelen mogen helemaal niet.","Maatregelen 1 (VCA), 7 (bedrijfsarts) en 9 (overwerk) vallen af. Begin bij de grootste toegestane besparing.","€ 18.000 + € 7.500 + € 6.000 + € 2.500 = € 34.000: maatregelen 6, 2, 8 en 4. Code: 6284."],
  mails:[
- {f:"Marco Hendriks",s:"Besparing 2027",b:"Zoals besproken: jouw afdeling levert in 2027 € 34.000 in. Ik wil vóór 17:00 een voorstel van precies vier maatregelen die samen exact op dat bedrag uitkomen.\n\nCheck het toetsingskader van HR, ik wil geen gedoe.\n\nMarco"},
- {f:"Sanne Visser",s:"Promotie?",b:"Hoi,\n\nHeb je al iets gehoord over mijn promotieaanvraag? Petra zou het met Marco bespreken. Ik heb er echt hard voor gewerkt dit jaar.\n\nSanne"}],
- dil:{q:"Marco: \"Goed voorstel. Vertel het team nog niets tot de officiële bekendmaking in januari. En zeg tegen Sanne dat haar promotie er voorlopig niet in zit, zonder reden te noemen.\" Wat doe je?",
-  o:[{l:"Wees loyaal: zwijg tot januari en zeg Sanne alleen \"nu niet\".",e:{D:10,T:-10,E:-5},c:"Marco knikt tevreden. Twee weken later hoort het team via de wandelgangen over de bezuiniging. Sanne vraagt waarom jij niets zei."},
-     {l:"Wees open: vertel het team morgen toch wat er speelt.",e:{T:5,D:-15},c:"Het team waardeert je eerlijkheid. Marco hoort het binnen een dag en vraagt of hij nog op je kan rekenen."},
-     {l:"Ga het gesprek aan met Marco: wat mag ik wél delen en wanneer? En vraag ruimte om Sanne een eerlijk perspectief te geven.",e:{T:5,E:-5},c:"Marco is even geïrriteerd. Dan: \"Ik denk erover na. Kom donderdag terug.\" Nog niets opgelost, maar je staat ergens voor."}]},
- intr:{after:360,f:"Marco, net na het overleg",q:"\"Blijf je nog even? Dan lopen we de cijfers samen door.\" Je hebt om 18:00 een afspraak met vrienden.",
+ {f:"Kasper Doppen",s:"Besparing 2027",b:"Zoals besproken: jouw afdeling levert in 2027 € 34.000 in. Ik wil vóór 17:00 een voorstel van precies vier maatregelen die samen exact op dat bedrag uitkomen.\n\nCheck het toetsingskader van HR, ik wil geen gedoe.\n\nKasper"},
+ {f:"Lynette Haksel",s:"Promotie?",b:"Hoi,\n\nHeb je al iets gehoord over mijn promotieaanvraag? Stéphanie van Seters zou het met Kasper bespreken. Ik heb er echt hard voor gewerkt dit jaar.\n\nLynette"}],
+ dil:{q:"Kasper: \"Goed voorstel. Vertel het team nog niets tot de officiële bekendmaking in januari. En zeg tegen Lynette dat haar promotie er voorlopig niet in zit, zonder reden te noemen.\" Wat doe je?",
+  o:[{l:"Wees loyaal: zwijg tot januari en zeg Lynette alleen \"nu niet\".",e:{D:10,T:-10,E:-5},c:"Kasper knikt tevreden. Twee weken later hoort het team via de wandelgangen over de bezuiniging. Lynette vraagt waarom jij niets zei."},
+     {l:"Wees open: vertel het team morgen toch wat er speelt.",e:{T:5,D:-15},c:"Het team waardeert je eerlijkheid. Kasper hoort het binnen een dag en vraagt of hij nog op je kan rekenen."},
+     {l:"Ga het gesprek aan met Kasper: wat mag ik wél delen en wanneer? En vraag ruimte om Lynette een eerlijk perspectief te geven.",e:{T:5,E:-5},c:"Kasper is even geïrriteerd. Dan: \"Ik denk erover na. Kom donderdag terug.\" Nog niets opgelost, maar je staat ergens voor."}]},
+ intr:{after:360,f:"Kasper, net na het overleg",q:"\"Blijf je nog even? Dan lopen we de cijfers samen door.\" Je hebt om 18:00 een afspraak met vrienden.",
   o:[{l:"Blijven en je afspraak afzeggen.",e:{D:5,E:-10},c:"Om 19:15 sta je buiten. Je vrienden zijn al begonnen zonder jou."},
      {l:"\"Kan het morgen om 08:00?\"",e:{E:5},c:"\"Goed, 08:00 dan.\" Je bent op tijd bij je vrienden."},
      {l:"Stel voor om te bellen vanuit de auto.",e:{E:-5},c:"Je belt een halfuur in de file. Half luisterend, half rijdend."}],
-  to:{e:{D:-5},c:"Je reageerde niet. Marco loopt zijn kantoor in en sluit de deur."}}}
+  to:{e:{D:-5},c:"Je reageerde niet. Kasper loopt zijn kantoor in en sluit de deur."}}}
 ];
-const FINAL={mails:[{f:"Marco Hendriks",s:"Dag afsluiten",b:"Het is 17:00. Sluit je de werkdag af? Ik zie morgen graag het overdrachtsdossier.\n\nMarco"}]};
+const FINAL={mails:[{f:"Kasper Doppen",s:"Dag afsluiten",b:"Het is 17:00. Sluit je de werkdag af? Ik zie morgen graag het overdrachtsdossier.\n\nKasper"}]};
 const KEY="kraanvogel-escape-v1";
 const fresh=()=>({team:"",start:0,round:0,phase:"task",letters:[],choices:[],m:{T:50,R:50,D:50,E:50},hints:{},intDone:{},rStart:0,read:[],tab:"opdracht",attempts:0,last:null,end:0});
 let S=fresh();
@@ -185,7 +185,7 @@ const envIcon=`<svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" wid
 function viewStart(){
   app.style.display="block";
   app.innerHTML=`<section class="card start"><h1>Een dag als teamleider</h1>
-  <p>Petra de Wit, teamleider van de afdeling Werkvoorbereiding van Kraanvogel Bouw, is vrijdag uitgevallen. Vanaf vandaag neem jij haar plaats in. Om 17:00 moet de werkdag afgesloten zijn. Lukt dat niet, dan zit je hier vannacht nog.</p>
+  <p>Stéphanie van Seters de Wit, teamleider van de afdeling Werkvoorbereiding van Kraanvogel Bouw, is vrijdag uitgevallen. Vanaf vandaag neem jij haar plaats in. Om 17:00 moet de werkdag afgesloten zijn. Lukt dat niet, dan zit je hier vannacht nog.</p>
   <p class="muted">Spelregels: enveloppen gaan pas open als het portaal dat zegt. Kies per ronde een <b>teamleider van dienst</b> die na overleg de knoop doorhakt. Onderbrekingen moeten binnen 60 seconden beantwoord worden.</p>
   <label for="tn"><b>Naam van jullie team</b></label><div class="row" style="margin-top:6px"><input id="tn" maxlength="30" placeholder="Bijv. Team Fundering" value="${esc(S.team)}"><button id="go">Start de werkdag</button></div></section>`;
   $("go").onclick=()=>{const v=$("tn").value.trim();if(!v){$("tn").focus();return}S.team=v;S.start=Date.now();S.round=1;S.rStart=Date.now();S.phase="task";save();render()};
@@ -212,16 +212,16 @@ function viewCons(r){
 }
 function viewFinal(){
   return `<section class="card"><h2>17:00 · Werkdag afsluiten</h2><p>Je hebt vier letters verzameld: <b style="font:800 26px Archivo,sans-serif;letter-spacing:.2em">${S.letters.join(" ")}</b></p>
-  <p>Welk woord sluit de werkdag af? Petra liet in envelop 1 een post-it achter die je kan helpen.</p>
+  <p>Welk woord sluit de werkdag af? Stéphanie van Seters liet in envelop 1 een post-it achter die je kan helpen.</p>
   <form class="code" id="ff"><input id="fi" maxlength="4" autocomplete="off" aria-label="Eindwoord van 4 letters"><button>Sluit de werkdag af</button></form><div class="msg" id="fm" aria-live="polite"></div>
   <div style="margin-top:20px"><button class="ghost" id="fh" ${(S.hints[5]||0)>=3?"disabled":""}>Hint</button>
-  ${["Zet de vier letters in een andere volgorde.","Lees de post-it van Petra nog eens: wat vergat zij zelf te nemen?","RUST."].slice(0,S.hints[5]||0).map((t,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${t}</div>`).join("")}</div></section>`;
+  ${["Zet de vier letters in een andere volgorde.","Lees de post-it van Stéphanie van Seters nog eens: wat vergat zij zelf te nemen?","RUST."].slice(0,S.hints[5]||0).map((t,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${t}</div>`).join("")}</div></section>`;
 }
 function meterTxt(k,v){
   const t={T:["Het team voelt zich gezien en gesteund.","Het team twijfelt of je echt voor ze staat.","Het vertrouwen van het team staat onder druk."],
   R:["Het project en de kwaliteit liggen op koers.","Het project loopt, maar niet vanzelf.","Planning en kwaliteit lijden onder je keuzes."],
-  D:["Marco vertrouwt erop dat jij de afdeling draagt.","Marco kijkt de kat uit de boom.","Marco vraagt zich af of hij op je kan rekenen."],
-  E:["Je hebt nog energie over voor morgen.","Je bent moe, maar het gaat nog.","Je batterij is bijna leeg. Net als die van Petra."]};
+  D:["Kasper vertrouwt erop dat jij de afdeling draagt.","Kasper kijkt de kat uit de boom.","Kasper vraagt zich af of hij op je kan rekenen."],
+  E:["Je hebt nog energie over voor morgen.","Je bent moe, maar het gaat nog.","Je batterij is bijna leeg. Net als die van Stéphanie van Seters."]};
   return t[k][v>=60?0:v>40?1:2];
 }
 function viewEnd(){
