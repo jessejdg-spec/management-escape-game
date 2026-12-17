@@ -11,6 +11,8 @@
      volledige naam, bijvoorbeeld {senior} = "Schelto", {senior+} = "Schelto Blanken".
    - Verander alleen de tekst tussen de aanhalingstekens. Laat de
      rolnamen links van de dubbele punt (senior, junior, hr, ...) staan.
+   Nieuwe rol toevoegen? Gebruik voor de rolnaam alleen letters (dus
+   geen cijfers, spaties, streepjes of liggende streepjes).
    Let op: de teksten gebruiken "hij" en "zij" passend bij de huidige
    namen. Verander je iemand van man naar vrouw (of andersom), zoek dan
    in de code op {rol} en controleer de zinnen eromheen.
@@ -32,13 +34,21 @@ const NAMEN = {
   planner:       ["Bruno",  "Brandsen"],    // planner, jonge vader, maakte de kozijnfout
   junior:        ["Lynette", "Haksel"],     // junior werkvoorbereider, 4 maanden in dienst
   bim:           ["Moos",  "Schoemacher"],  // BIM-coördinator
-  inkoper:       ["Isabel",  "de Bruijn"],    // inkoper, vaak ziek
+  inkoper:       ["Elize",   "Bruintjes"],    // inkoper, vaak ziek
 
   // Om het team heen
   directeur:     ["Kasper",  "Doppen"],  // vestigingsdirecteur
-  projectleider: ["Shannen",   "de Jong"],    // projectleider van het project
+  projectleider: ["Britt",   "van den Berg"], // projectleider van het project (geen familie van Guido)
   uitvoerder:    ["Marlien",   "Schuurmans"], // uitvoerder op de bouwplaats
-  hr:            ["Guido",  "van den Berg"]     // HR-adviseur
+  hr:            ["Guido",  "van den Berg"],    // HR-adviseur
+  voorman:       ["Gwen",    "van Kessel"],     // voorman van de timmerploeg op het project
+  calculatie:    ["Anne",    "Lopes Cardozo"],  // teamleider Calculatie, collega-teamleider
+  orlid:         ["Lukas",   "Klein Goldewijk"],// lid van de ondernemingsraad (OR)
+
+  // Buiten het bedrijf
+  corporatie:    "Thuis aan de Linge",           // woningcorporatie, opdrachtgever van het project
+  opdrachtgever: ["Emma",    "Bulder"],         // projectmanager bij de woningcorporatie
+  orderverwerker:["Laurens", "van Buuren"]      // orderverwerking bij de kozijnleverancier
 };
 </script>
 <meta charset="utf-8">
@@ -129,7 +139,7 @@ const R=[
  task:"Open envelop 1. Leg de zes afspraakkaartjes op het agendabord. In de inbox staan de mails met de voorwaarden. Elk kaartje heeft een cijfer in de hoek: de cijfers van de eerste vier tijdsloten (08:30, 10:00, 11:30, 13:00) vormen de code.",
  hints:["Begin met de afspraken die maar op één plek kunnen: het directieoverleg en alles wat pas na de lunch kan.","{senior} is er pas vanaf 13:00, {junior} pas na 14:00. Dus teamoverleg om 13:00 en het inwerkgesprek om 14:30.","Leverancier om 10:00, bouwvergadering om 11:30, HR-gesprek met {inkoper} om 08:30. Code: 7391."],
  mails:[
- {f:"{directeur+}",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is {teamleider} vrijdag uitgevallen. Ik weet nog niet hoe lang hij weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nSucces,\n{directeur+}\nVestigingsdirecteur"},
+ {f:"{directeur+}",s:"Welkom als interim-teamleider",b:"Goedemorgen,\n\nZoals je weet is {teamleider} vrijdag uitgevallen. Ik weet nog niet hoe lang hij weg is. Ik reken erop dat jij vanaf vandaag de afdeling draagt.\n\nVandaag om 17:00 wil ik het weekrapport en een compleet overdrachtsdossier. Het directieoverleg is zoals altijd om 16:00.\n\nLet op: {project} loopt achter en {opdrachtgever+} van woningcorporatie {corporatie} zit er bovenop. Houd haar goed te vriend.\n\nSucces,\n{directeur+}\nVestigingsdirecteur"},
  {f:"{senior+}",s:"Maandag",b:"Hoi,\n\nIk zit vanochtend bij de fysio, ik ben er vanaf 13:00. Bij het teamoverleg wil ik er wel bij zijn, er moet het een en ander gezegd worden.\n\n{senior}"},
  {f:"{hr+} (HR)",s:"Gesprek met {inkoper}",b:"Hallo,\n\nHet re-integratiegesprek met {inkoper} staat nog voor vandaag. Ik wil daar graag bij zijn, maar ik kan alleen vanochtend: vanaf de lunch zit ik op de vestiging in {andereVestiging}.\n\nGroet, {hr}"},
  {f:"{junior+}",s:"Cursus vandaag",b:"Hoi,\n\nIk zit vandaag tot 14:00 bij de cursus Bouwbesluit. {teamleider} zou daarna mijn inwerkgesprek doen. Gaat dat nog door? Ik heb eigenlijk nog veel vragen…\n\n{junior}"},
@@ -145,15 +155,21 @@ const R=[
   o:[{l:"Help haar nu, 5 minuten.",e:{T:5,E:-5},c:"{junior} is opgelucht. Jij bent je draad kwijt."},
      {l:"\"Vraag het even aan {senior}.\"",e:{R:-5},c:"{junior} durft {senior} niets te vragen en gokt. Het is de verkeerde versie."},
      {l:"\"Kom om 14:30 maar terug.\"",e:{T:-5},c:"{junior} knikt en loopt weg. Ze komt niet meer terug."}],
-  to:{e:{T:-5},c:"Je reageerde niet. {junior} wacht even en druipt af."}}},
+  to:{e:{T:-5},c:"Je reageerde niet. {junior} wacht even en druipt af."}},
+ intr2:{after:600,f:"Je telefoon gaat: {opdrachtgever+} ({corporatie})",q:"\"Ik hoor dat {teamleider} er niet is. Ik wil vandaag nog weten of de oplevering van blok B in gevaar komt. Wat kunt u mij vertellen?\"",
+  o:[{l:"\"Dat weet ik nog niet. Ik bel u vanmiddag terug als ik het heb uitgezocht.\"",e:{R:5,E:-5},c:"\"Goed, maar dan wel vandaag.\" Je zet een herinnering om 15:30. Er staat weer iets op je lijst."},
+     {l:"\"Er is niets aan de hand, de oplevering komt niet in gevaar.\"",e:{R:-5,D:-5},c:"{opdrachtgever} hangt tevreden op. 's Middags hoort ze van {uitvoerder} dat blok B stilligt. Ze belt {directeur}."},
+     {l:"\"Daarvoor kunt u beter {projectleider} bellen, de projectleider.\"",e:{R:-5,E:5},c:"{projectleider} krijgt het telefoontje onverwacht en weet nog van niets. {opdrachtgever} voelt zich van het kastje naar de muur gestuurd."}],
+  to:{e:{D:-5},c:"Je liet de telefoon overgaan. {opdrachtgever} spreekt de voicemail in en zet {directeur} in de cc van haar volgende mail."}}},
 {n:2,title:"De bouwvergadering",time:"11:30",env:2,letter:"R",code:"3468",
  intro:"11:30, keet op de bouwplaats van {project}. De kozijnen van blok B passen niet. Uitvoerder {uitvoerder} is woedend en wil precies weten wat er fout ging.",
  task:"Open envelop 2. Vergelijk de kozijnstaat uit het bestek met de orderbevestiging van de leverancier. Vier kozijntypen zijn fout besteld. De typenummers van die vier (K01 t/m K08), van laag naar hoog, vormen de code. Voorbeeld: fout zijn K02, K05, K06 en K07 → code 2567.",
  hints:["Vergelijk per typenummer, niet per regel: de leverancier zet de regels in een andere volgorde.","Let op vier dingen: maat (breedte × hoogte), draairichting, kleur (RAL) en aantal.","Fout zijn K03 (maat omgedraaid), K04 (draairichting), K06 (aantal) en K08 (kleur). Code: 3468."],
  mails:[
- {f:"{uitvoerder+}",s:"KOZIJNEN BLOK B",b:"De helft past niet of klopt niet. Mijn timmerlui staan stil en dat kost geld.\n\nIk wil die {planner} niet meer op mijn project. Zoek uit welke typen fout zijn, ik wil het precies weten.\n\n{uitvoerder}"},
- {f:"{projectleider+}",s:"Herstel kozijnen",b:"Hoi,\n\nDe leverancier kan de foute kozijnen binnen 5 werkdagen opnieuw leveren met een spoedtoeslag van € 4.800 (ten laste van jouw afdeling). Regulier duurt het 3 weken. De corporatie verwacht de oplevering op tijd.\n\n{projectleider+}\nProjectleider {project}"},
- {f:"{planner+}",s:"Sorry",b:"Ik heb de bestelling vorige maand ingevoerd. Ik snap niet hoe dit kan gebeuren. Ik slaap slecht sinds de kleine er is, misschien heb ik iets over het hoofd gezien.\n\nHet spijt me echt.\n{planner}"}],
+ {f:"{uitvoerder+}",s:"KOZIJNEN BLOK B",b:"De helft past niet of klopt niet. De timmerploeg van {voorman} staat stil en dat kost geld.\n\nIk wil die {planner} niet meer op mijn project. Zoek uit welke typen fout zijn, ik wil het precies weten.\n\n{uitvoerder}"},
+ {f:"{projectleider+}",s:"Herstel kozijnen",b:"Hoi,\n\nDe leverancier kan de foute kozijnen binnen 5 werkdagen opnieuw leveren met een spoedtoeslag van € 4.800 (ten laste van jouw afdeling). Regulier duurt het 3 weken. {opdrachtgever} van {corporatie} verwacht de oplevering op tijd.\n\n{projectleider+}\nProjectleider {project}"},
+ {f:"{planner+}",s:"Sorry",b:"Ik heb de bestelling vorige maand ingevoerd. Ik snap niet hoe dit kan gebeuren. Ik slaap slecht sinds de kleine er is, misschien heb ik iets over het hoofd gezien.\n\nHet spijt me echt.\n{planner}"},
+ {f:"{orderverwerker+} ({leverancier})",s:"Uw melding order 2026-0871",b:"Geachte heer, mevrouw,\n\nWij hebben uw melding over de levering voor blok B ontvangen. De orderbevestiging is destijds conform uw bestelling in ons bestelportaal opgesteld.\n\nWij kunnen de afwijkende kozijnen opnieuw produceren. Laat u ons vóór 15:00 weten welke typen het betreft? Dan plannen wij ze nog deze week in.\n\nMet vriendelijke groet,\n{orderverwerker+}\nAfdeling orderverwerking, {leverancier}"}],
  dil:{q:"In de vergadering eist {uitvoerder} dat {planner} van het project af gaat. Iedereen kijkt naar jou. Wat doe je?",
   o:[{l:"Neem de fout op je als afdeling, zeg dat jij voor herstel zorgt en praat daarna onder vier ogen met {planner}.",e:{T:10,E:-5},c:"{uitvoerder} bromt, maar accepteert het. Na de vergadering vertelt {planner} dat hij al weken slecht slaapt. Hij is je dankbaar. Jij ligt nu onder het vergrootglas."},
      {l:"Haal {planner} van het project; {ambitieus} neemt het over.",e:{R:5,D:5,T:-10},c:"{uitvoerder} is tevreden. {ambitieus} krijgt er een project bij. {planner} meldt zich dinsdag ziek."},
@@ -162,7 +178,12 @@ const R=[
   o:[{l:"Eerlijk: \"Er is een fout gemaakt. Ik heb een herstelplan en koppel vanmiddag terug.\"",e:{D:5},c:"\"Helder. Fijn dat je het meteen zegt.\""},
      {l:"\"Nee hoor, alles onder controle.\"",e:{D:-10},c:"\"Mooi.\" Om 15:00 hoort {directeur} via {projectleider} het hele verhaal."},
      {l:"Niet opnemen: je zit midden in de vergadering.",e:{R:5,D:-5},c:"De vergadering loopt door. {directeur} belt nog twee keer en stuurt dan een sms: \"Bel me.\""}],
-  to:{e:{D:-5},c:"Je liet de telefoon overgaan. {directeur} stuurt een sms: \"Bel me.\""}}},
+  to:{e:{D:-5},c:"Je liet de telefoon overgaan. {directeur} stuurt een sms: \"Bel me.\""}},
+ intr2:{after:600,f:"{voorman+}, voorman, stapt de keet binnen",q:"\"Mijn ploeg staat stil. Als de nieuwe kozijnen er volgende week zijn, kunnen we zaterdag doorwerken om de achterstand in te halen. Maar dan wel betaald overwerk, en dat gaat van jullie budget af. Anders zet ik ze vanaf morgen op een ander project.\"",
+  o:[{l:"\"Zaterdag doorwerken. Ik regel het overwerk.\"",e:{R:10,D:-5,E:-5},c:"{voorman} knikt. De oplevering blijft haalbaar. Het overwerk komt op het budget van jouw afdeling, en daar zit {directeur} vandaag erg op."},
+     {l:"\"Zet je ploeg deze week op het andere project. We schuiven blok B een week door.\"",e:{R:-10,E:5},c:"{voorman} is opgelucht. Blok B schuift een week op en {planner} moet alles opnieuw plannen."},
+     {l:"\"Ik reken het eerst door met {projectleider} en {uitvoerder}. Je hoort het om 15:00.\"",e:{R:5,E:-5},c:"\"Om 15:00 dan. Anders bel ik zelf.\" Je hebt er weer een deadline bij."}],
+  to:{e:{R:-5},c:"Je reageerde niet. {voorman} loopt de keet uit en zet haar ploeg zelf op een ander project."}}},
 {n:3,title:"Het teamoverleg",time:"13:00",env:3,letter:"T",code:"1342",
  intro:"13:00, teamoverleg. Iedereen is er, behalve {inkoper}. HR wil voor de ontwikkelgesprekken weten hoe jij elke medewerker gaat aansturen.",
  task:"Open envelop 3. Lees de mail van {hr} in de inbox, de zes personeelskaarten en de modelkaart. Bepaal voor {junior}, {planner}, {ambitieus} en {senior} welke stijl (1 t/m 4) past bij de taak die nu bij hen ligt. De vier stijlnummers in die volgorde vormen de code.",
@@ -179,30 +200,40 @@ const R=[
   o:[{l:"Wens haar beterschap en volg het verzuimprotocol (bedrijfsarts inschakelen).",e:{},c:"Correct afgehandeld. Wat er echt speelt, weet je niet."},
      {l:"Vraag rustig of er meer speelt dan alleen haar gezondheid.",e:{T:5,E:-5},c:"Het blijft even stil. Dan vertelt {inkoper} dat ze thuis voor haar zieke moeder zorgt. Jullie spreken morgen verder."},
      {l:"\"Alweer? We hadden vanochtend toch afspraken gemaakt?\"",e:{T:-10},c:"{inkoper} hangt op. Een uur later belt HR: {inkoper} voelt zich niet serieus genomen."}],
-  to:{e:{T:-5},c:"Je liet de telefoon overgaan. {inkoper} spreekt de voicemail in."}}},
+  to:{e:{T:-5},c:"Je liet de telefoon overgaan. {inkoper} spreekt de voicemail in."}},
+ intr2:{after:600,f:"{orlid+} (ondernemingsraad) houdt je staande",q:"\"Even tussen ons: ik hoor geruchten dat er volgend jaar bezuinigd wordt op jullie afdeling. Weet jij daar iets van? Als het om mensen gaat, moet de OR meepraten.\"",
+  o:[{l:"\"Ik weet het niet. Zodra er iets officieel is, hoor je het van mij.\"",e:{T:5,E:-5},c:"{orlid} bedankt je. Hij gaat ervan uit dat je woord houdt. Om 16:00 blijkt dat het gerucht klopt."},
+     {l:"\"Daar ga ik niet over. Vraag het aan {directeur}.\"",e:{D:5,T:-5},c:"{orlid} loopt naar {directeur}. Twee teamleden zien het en vragen zich af wat jij weet."},
+     {l:"\"Van wie heb je dat gerucht?\"",e:{R:5,T:-5},c:"{orlid} noemt geen namen. Hij zegt alleen dat het van een andere afdeling komt. Er lekt dus al iets, en hij vertrouwt jou nu minder."}],
+  to:{e:{T:-5},c:"Je reageerde niet. {orlid} haalt zijn schouders op en vertelt het gerucht in de kantine verder."}}},
 {n:4,title:"Het directieoverleg",time:"16:00",env:4,letter:"U",code:"6284",
- intro:"16:00, directieoverleg. {directeur} komt meteen ter zake: de vestiging moet bezuinigen, en jouw afdeling levert € 34.000 in.",
+ intro:"16:00, directieoverleg. Naast je zit {calculatie+}, teamleider Calculatie. {directeur} komt meteen ter zake: de vestiging moet bezuinigen, en jouw afdeling levert € 34.000 in.",
  task:"Open envelop 4. Kies uit de negen maatregelen precies vier die samen exact € 34.000 opleveren. Maatregelen die in strijd zijn met het toetsingskader mogen niet. Zet de nummers van de vier maatregelen op volgorde van grootste naar kleinste besparing: dat is de code.",
  hints:["Lees eerst het toetsingskader: sommige maatregelen mogen helemaal niet.","Maatregelen 1 (VCA), 7 (bedrijfsarts) en 9 (overwerk) vallen af. Begin bij de grootste toegestane besparing.","€ 18.000 + € 7.500 + € 6.000 + € 2.500 = € 34.000: maatregelen 6, 2, 8 en 4. Code: 6284."],
  mails:[
- {f:"{directeur+}",s:"Besparing 2027",b:"Zoals besproken: jouw afdeling levert in 2027 € 34.000 in. Ik wil vóór 17:00 een voorstel van precies vier maatregelen die samen exact op dat bedrag uitkomen.\n\nCheck het toetsingskader van HR, ik wil geen gedoe.\n\n{directeur}"},
+ {f:"{directeur+}",s:"Besparing 2027",b:"Zoals besproken: jouw afdeling levert in 2027 € 34.000 in. Ik wil vóór 17:00 een voorstel van precies vier maatregelen die samen exact op dat bedrag uitkomen.\n\nCheck het toetsingskader van HR, ik wil geen gedoe. {orlid+} van de OR stelt al vragen.\n\n{directeur}"},
  {f:"{ambitieus+}",s:"Promotie?",b:"Hoi,\n\nHeb je al iets gehoord over mijn promotieaanvraag? {teamleider} zou het met {directeur} bespreken. Ik heb er echt hard voor gewerkt dit jaar.\n\n{ambitieus}"}],
  dil:{q:"{directeur}: \"Goed voorstel. Vertel het team nog niets tot de officiële bekendmaking in januari. En zeg tegen {ambitieus} dat haar promotie er voorlopig niet in zit, zonder reden te noemen.\" Wat doe je?",
   o:[{l:"Wees loyaal: zwijg tot januari en zeg {ambitieus} alleen \"nu niet\".",e:{D:10,T:-10,E:-5},c:"{directeur} knikt tevreden. Twee weken later hoort het team via de wandelgangen over de bezuiniging. {ambitieus} vraagt waarom jij niets zei."},
      {l:"Wees open: vertel het team morgen toch wat er speelt.",e:{T:5,D:-15},c:"Het team waardeert je eerlijkheid. {directeur} hoort het binnen een dag en vraagt of hij nog op je kan rekenen."},
      {l:"Ga het gesprek aan met {directeur}: wat mag ik wél delen en wanneer? En vraag ruimte om {ambitieus} een eerlijk perspectief te geven.",e:{T:5,E:-5},c:"{directeur} is even geïrriteerd. Dan: \"Ik denk erover na. Kom donderdag terug.\" Nog niets opgelost, maar je staat ergens voor."}]},
- intr:{after:360,f:"{directeur}, net na het overleg",q:"\"Blijf je nog even? Dan lopen we de cijfers samen door.\" Je hebt om 18:00 een afspraak met vrienden.",
+ intr:{after:360,f:"{calculatie+} buigt zich naar je toe",q:"Ze fluistert: \"Die externe tekenaar van jullie, die werkt ook voor mijn afdeling. Als jij hem schrapt, zit ik zonder. Kunnen we hem samen houden en de kosten delen?\"",
+  o:[{l:"\"Goed idee. We delen hem en ik zoek de besparing ergens anders.\"",e:{D:-5,E:-5},c:"{calculatie} is je dankbaar. Maar {directeur} wil exact € 34.000. Zonder de tekenaar kom je er niet, en dat moet je straks uitleggen."},
+     {l:"\"Sorry, ik moet mijn eigen bedrag halen.\"",e:{D:5,R:-5},c:"{calculatie} kijkt je koel aan. Als het volgende keer gaat over de verdeling van tekenaars, sta je er alleen voor."},
+     {l:"\"Laten we het na het overleg samen aan {directeur} voorleggen.\"",e:{R:5,E:-5},c:"{directeur} waardeert dat jullie samen komen, maar het bedrag blijft staan. Jullie spreken af om volgend kwartaal samen naar de inzet te kijken."}],
+  to:{e:{R:-5},c:"Je reageerde niet. {calculatie} begint er in het overleg zelf over, terwijl jij erbij zit."}},
+ intr2:{after:600,f:"{directeur}, net na het overleg",q:"\"Blijf je nog even? Dan lopen we de cijfers samen door.\" Je hebt om 18:00 een afspraak met vrienden.",
   o:[{l:"Blijven en je afspraak afzeggen.",e:{D:5,E:-10},c:"Om 19:15 sta je buiten. Je vrienden zijn al begonnen zonder jou."},
      {l:"\"Kan het morgen om 08:00?\"",e:{E:5},c:"\"Goed, 08:00 dan.\" Je bent op tijd bij je vrienden."},
      {l:"Stel voor om te bellen vanuit de auto.",e:{E:-5},c:"Je belt een halfuur in de file. Half luisterend, half rijdend."}],
   to:{e:{D:-5},c:"Je reageerde niet. {directeur} loopt zijn kantoor in en sluit de deur."}}}
 ];
 const FINAL={mails:[{f:"{directeur+}",s:"Dag afsluiten",b:"Het is 17:00. Sluit je de werkdag af? Ik zie morgen graag het overdrachtsdossier.\n\n{directeur}"}]};
-const KEY="kraanvogel-escape-v1";
+const KEY="kraanvogel-escape-v2";
 const naam=(k,vol)=>{const v=NAMEN[k];if(v===undefined)return null;return Array.isArray(v)?(vol?v.join(" "):v[0]):v};
 const fillPlain=t=>String(t).replace(/\{([\p{L}]+)(\+?)\}/gu,(m,k,p)=>{const v=naam(k,!!p);return v===null?m:v});
 const fill=t=>String(t).replace(/\{([\p{L}]+)(\+?)\}/gu,(m,k,p)=>{const v=naam(k,!!p);return v===null?m:esc(v)});
-const fresh=()=>({team:"",start:0,round:0,phase:"task",letters:[],choices:[],m:{T:50,R:50,D:50,E:50},hints:{},intDone:{},rStart:0,read:[],tab:"opdracht",attempts:0,last:null,end:0});
+const fresh=()=>({team:"",start:0,round:0,phase:"task",letters:[],choices:[],m:{T:50,R:50,D:50,E:50},hints:{},intDone:{},lastInt:0,rStart:0,read:[],tab:"opdracht",attempts:0,last:null,end:0});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")S=Object.assign(fresh(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -307,7 +338,7 @@ function bind(){
     else{S.attempts++;save();const m=$("cm");m.className="msg no";m.textContent=v.length<4?"Een code heeft 4 cijfers.":"Die code klopt niet. Kijk nog eens goed.";cf.classList.remove("shake");void cf.offsetWidth;cf.classList.add("shake")}};
   const hb=$("hb");if(hb)hb.onclick=()=>{const n=cur().n;S.hints[n]=Math.min(3,(S.hints[n]||0)+1);save();render()};
   app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const r=cur(),o=r.dil.o[+b.dataset.d];apply(o.e);S.choices.push({w:"Dilemma "+r.n+" ("+r.title+")",l:o.l,c:o.c});S.last=o;S.phase="cons";save();render()});
-  const nx=$("nx");if(nx)nx.onclick=()=>{const r=cur();if(!S.intDone[r.n]){showInt(r,true);return}advance()};
+  const nx=$("nx");if(nx)nx.onclick=()=>{const r=cur(),i=nextInt(r);if(i>=0){showInt(r,i,true);return}advance()};
   const ff=$("ff");if(ff)ff.onsubmit=e=>{e.preventDefault();const v=$("fi").value.trim().toUpperCase();const m=$("fm");
     if(v==="RUST"){S.end=Date.now();save();render()}else{m.className="msg no";m.textContent="Dat woord opent de deur niet.";ff.classList.remove("shake");void ff.offsetWidth;ff.classList.add("shake")}};
   const fh=$("fh");if(fh)fh.onclick=()=>{S.hints[5]=Math.min(3,(S.hints[5]||0)+1);save();render()};
@@ -317,25 +348,28 @@ function bind(){
 function advance(){S.round++;S.phase="task";S.rStart=Date.now();S.tab="opdracht";S.attempts=0;save();render()}
 
 let iTimer=null,iLeft=0,iAfter=false;
-function showInt(r,thenAdvance){
+const ints=r=>[r.intr,r.intr2].filter(Boolean);
+const iKey=(r,i)=>r.n+"-"+i;
+const nextInt=r=>{const l=ints(r);for(let i=0;i<l.length;i++)if(!S.intDone[iKey(r,i)])return i;return -1};
+function showInt(r,i,thenAdvance){
   if($("intModal").classList.contains("on"))return;
-  iAfter=!!thenAdvance;iLeft=60;const it=r.intr;
+  iAfter=!!thenAdvance;iLeft=60;const it=ints(r)[i];
   $("intBox").innerHTML=fill(`<p class="muted" style="margin:0">Onderbreking</p><h2 id="intTitle">${it.f}</h2><p style="font-size:18px">${it.q}</p><div class="cnt" id="ic" aria-live="off">60</div>
   <div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${o.l}</span></button>`).join("")}</div>`);
   $("intModal").classList.add("on");
-  $("intBox").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>doneInt(r,it.o[+b.dataset.i]));
+  $("intBox").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>doneInt(r,i,it.o[+b.dataset.i]));
   $("intBox").querySelector("button").focus();
-  iTimer=setInterval(()=>{iLeft--;const c=$("ic");if(c)c.textContent=iLeft;if(iLeft<=0)doneInt(r,{l:"Niet gereageerd",e:it.to.e,c:it.to.c})},1000);
+  iTimer=setInterval(()=>{iLeft--;const c=$("ic");if(c)c.textContent=iLeft;if(iLeft<=0)doneInt(r,i,{l:"Niet gereageerd",e:it.to.e,c:it.to.c})},1000);
 }
-function doneInt(r,o){
-  clearInterval(iTimer);apply(o.e);S.intDone[r.n]=true;S.choices.push({w:"Onderbreking "+r.n+" ("+r.intr.f+")",l:o.l,c:o.c});save();
-  $("intBox").innerHTML=fill(`<p class="muted" style="margin:0">Onderbreking</p><h2>${r.intr.f}</h2><p style="font-size:18px">${esc(o.c)}</p><div class="row"><button id="ib">Terug aan het werk</button></div>`);
-  $("ib").focus();$("ib").onclick=()=>{$("intModal").classList.remove("on");if(iAfter)advance();else render()};
+function doneInt(r,i,o){
+  clearInterval(iTimer);const it=ints(r)[i];apply(o.e);S.intDone[iKey(r,i)]=true;S.lastInt=Date.now();S.choices.push({w:"Onderbreking "+r.n+"abc"[i]+" ("+it.f+")",l:o.l,c:o.c});save();
+  $("intBox").innerHTML=fill(`<p class="muted" style="margin:0">Onderbreking</p><h2>${it.f}</h2><p style="font-size:18px">${esc(o.c)}</p><div class="row"><button id="ib">Terug aan het werk</button></div>`);
+  $("ib").focus();$("ib").onclick=()=>{$("intModal").classList.remove("on");if(iAfter){const n=nextInt(r);if(n>=0)showInt(r,n,true);else advance()}else render()};
 }
 function tick(){
   if(S.start&&!S.end)$("elapsed").textContent=mm((Date.now()-S.start)/1000);
   else if(S.end)$("elapsed").textContent=mm((S.end-S.start)/1000);
-  if(S.round>=1&&S.round<=4&&!S.end){const r=cur();if(!S.intDone[r.n]&&Date.now()-S.rStart>r.intr.after*1000)showInt(r,false)}
+  if(S.round>=1&&S.round<=4&&!S.end&&!$("facModal").classList.contains("on")){const r=cur(),i=nextInt(r);if(i>=0&&Date.now()-S.rStart>ints(r)[i].after*1000&&Date.now()-(S.lastInt||0)>120000)showInt(r,i,false)}
 }
 setInterval(tick,1000);
 
@@ -348,9 +382,9 @@ $("facBtn").onclick=()=>{
     $("fb").innerHTML=`<p>Team: <b>${escT(S.team||"–")}</b> · ronde ${S.round||"–"} · fase ${S.end?"klaar":S.phase} · foute pogingen deze ronde: ${S.attempts}</p>
     ${r?`<p>Code ronde ${r.n}: <b>${r.code}</b> · letter ${r.letter}</p>`:S.round>=5?"<p>Eindwoord: <b>RUST</b></p>":""}
     <p class="muted">Meters nu: Team ${S.m.T} · Resultaat ${S.m.R} · Directie ${S.m.D} · Energie ${S.m.E}</p>
-    <div class="row">${r&&S.phase==="task"?`<button id="sk">Puzzel overslaan</button>`:""}${r&&!S.intDone[r.n]?`<button class="ghost" id="si">Onderbreking nu tonen</button>`:""}<button class="ghost" id="rs">Spel resetten</button></div><p class="msg" id="rm"></p>`;
+    <div class="row">${r&&S.phase==="task"?`<button id="sk">Puzzel overslaan</button>`:""}${r&&nextInt(r)>=0?`<button class="ghost" id="si">Onderbreking nu tonen</button>`:""}<button class="ghost" id="rs">Spel resetten</button></div><p class="msg" id="rm"></p>`;
     const sk=$("sk");if(sk)sk.onclick=()=>{S.letters[r.n-1]=r.letter;S.phase="dil";S.tab="opdracht";save();$("facModal").classList.remove("on");render()};
-    const si=$("si");if(si)si.onclick=()=>{$("facModal").classList.remove("on");showInt(r,false)};
+    const si=$("si");if(si)si.onclick=()=>{$("facModal").classList.remove("on");showInt(r,nextInt(r),false)};
     let armed=false;$("rs").onclick=()=>{if(!armed){armed=true;$("rm").textContent="Klik nogmaals om alles te wissen.";return}S=fresh();save();$("facModal").classList.remove("on");render()};
   };
 };
